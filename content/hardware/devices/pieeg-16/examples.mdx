@@ -56,7 +56,10 @@ A complete beginner pipeline in [`ML_Application`](https://github.com/pieeg-club
 
 Each recording is saved with one column per channel:
 
-![Example of a collected dataset: one column per channel](/images/hardware/2026/10/pieeg16_dataset_format.jpg)
+```
+data_1ch_test   data_2ch_test   data_3ch_test   …   data_16ch_test
+<µV>            <µV>            <µV>            …   <µV>            ← one row per sample, 250 rows per second
+```
 
 <Callout type="warning">
   **Honest metrics:** This is a feature-extraction and classification learning example. A classifier trained on a few short band-power recordings only learns to separate the spectral power of those specific windows — it is **not** a validated measure of psychological stress, emotion, or health.

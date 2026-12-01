@@ -1,62 +1,62 @@
 ---
-title: "Connection"
+title: "How to Start"
+description: "Start with Aura VR: connect and check the LiPo battery, set the switches, charge, and confirm the Bluetooth connection."
 ---
 
-# How to start
+import { Steps, Callout } from 'nextra/components'
 
-### Required Equipment
-Power supply for Aura VR:
-- LiPo battery — 200 mAh recommended, 2.0 mm JST connector
+# How to Start
 
-### Step 1 — Connect the Battery
-The LiPo battery connector is located on the bottom side of the IronBCI board. Plug in the battery before powering on.
+Aura VR runs on the IronBCI board stack inside its box. You need a **single-cell LiPo battery, 200 mAh recommended, with a 2.0 mm JST connector**.
 
-![connect battery to ironbci device](/images/hardware/2025/07/irronbci_1.bmp)
+<Steps>
 
-> [!WARNING]
-> **Reverse Polarity Risk**: Some JST connectors have reversed polarity. Before connecting the battery for the first time, verify that the polarity of your battery matches the connector on the board. Connecting a reversed-polarity battery **will damage the device**.
+### Connect the battery
 
-![Image](/images/hardware/2025/07/New-Bitmap-image-9.png)
+The LiPo connector is on the **underside** of the IronBCI board stack. Plug the battery in before switching on.
 
-### Step 2 — Turn On the Switches
+![LiPo battery plugs into the underside of the IronBCI board stack](/images/hardware/2026/12/ironbci8_battery.webp)
 
-IronBCI has two switches. Their states control power and charging mode. Power Contro by Button located on the box. Sitcher inside shoud in postiion ON. 
+<Callout type="error">
+  **Reverse polarity risk.** JST batteries are not all wired the same way. Before connecting a battery for the first time, check that its black wire matches **GND** on the board. A reversed battery **will damage the device**.
+</Callout>
 
-### Switch Configurations
+![GND marking for the battery connector](/images/hardware/2026/10/ironbci8_polarity.jpg)
 
-The IronBCI has two switches that control power and charging modes. Use the table below to set the correct state:
+### Set the switches
 
-| Mode | Switch 1 | Switch 2 |
-| :--- | :--- | :--- |
+The power button on the box switches the device on and off. The switches inside the box control power and charging; leave the inner switch in the **ON** position.
+
+| Mode | Switch 1 (battery) | Switch 2 (data flow) |
+|---|---|---|
 | **Normal operation** | ON | ON |
 | **Charging** | ON | OFF |
 
-Turn both switches ON to begin transmitting data. Once on, the device starts broadcasting BLE advertisements and is ready to pair.
+![Power board: Switch 1 on the top edge, Switch 2 on the right edge, Charge and Charged LEDs, Micro-USB](/images/hardware/2026/12/ironbci8_power_board_callouts.webp)
 
-> [!WARNING]
-> **Do not use the device while charging. During charging, set Switch 1 to ON and Switch 2 to OFF **.
+<Callout type="warning">
+  Do not use the device while it is charging. To charge, set Switch 1 to **ON** and Switch 2 to **OFF**.
+</Callout>
 
-![Image](/images/hardware/2025/07/ironbci_2.bmp)
+### Charge the battery
 
-### Step 3 — Charge the Battery
-To charge IronBCI, connect a Micro USB cable (5V) to the charging port.
+Connect a Micro-USB cable (5 V) to the charging port on the power board.
 
-### LED Indicators
+| LED | Meaning |
+|---|---|
+| **LED 1** "Charge" | Charging |
+| **LED 2** "Charged" | Battery fully charged |
 
-| LED Status | Meaning |
-| :--- | :--- |
-| **LED 1 ON** | Charging in progress |
-| **LED 2 ON** | Battery fully charged |
+### Check the Bluetooth connection
 
+With both switches ON, the device starts advertising over Bluetooth LE. Pair it with your laptop, phone or headset. When the connection is up, the **BLE LED** turns on and the device streams 8 channels at 250 samples per second.
 
-![Image](/images/hardware/2025/07/irronbci_133.bmp)
+![BLE LED on the Bluetooth board](/images/hardware/2026/10/ironbci8_ble_led.jpg)
 
-### Step 4 — Verify the BLE Connection
-Once both switches are ON, IronBCI begins publishing BLE advertisements. Pair it with your laptop or mobile device.
-When the BLE connection is established, the BLE status LED turns ON. The device then begins streaming 8 channels of biosignal data at 250 samples per second.
+</Steps>
 
+## Related
 
-![Image](/images/hardware/2025/07/itronbci_4-3.bmp)
-
-
-GitHub for [ironbci](https://github.com/pieeg-club/ironbci) 
+- [IronBCI-8 · Connection & Pinout](/hardware/devices/ironbci/connections): the same board stack, switches, LEDs and SWD header in detail
+- [Software](/hardware/devices/Aura_VR/Software): BodyPress, VRChat and the live demo
+- [GitHub: ironbci](https://github.com/pieeg-club/ironbci)

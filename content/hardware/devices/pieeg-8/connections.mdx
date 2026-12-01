@@ -1,35 +1,65 @@
 ---
-title: "Electrodes & Pinout"
-description: "How to connect electrodes to PiEEG-8, a default 8-channel montage, and the Raspberry Pi GPIO pins the shield uses."
+title: "Connection & Pinout"
+description: "PiEEG-8 connectors and pinout: the electrode header J2, reference and bias, the default 10-20 montage, the Raspberry Pi GPIO pins the shield uses, LEDs, jumpers and mounting dimensions."
 ---
 
 import { Callout } from 'nextra/components'
 
-# Electrodes & Pinout
+# Connection & Pinout
+
+## What's on the board
+
+![PiEEG-8 board overview: electrode header J2, GPIO 40 socket, power LED, ADS1299, voltage regulators, jumpers](/images/hardware/2026/12/pieeg8_overview.webp)
+
+| Label | Part | What it does |
+|---|---|---|
+| **J2** "1-8 Elec" | 1 × 10 pin header, 2.54 mm | Electrode inputs: E1–E8, Biasout, Ref. Square pad = pin 1 = E1 |
+| **J1** | 2 × 20 stacking socket, 2.54 mm (underside) | Plugs onto the Raspberry Pi 40-pin header: SPI, data ready, 5 V, 3.3 V, GND |
+| **ADS1299** | TI ADS1299 (TQFP-64) | 8-channel, 24-bit EEG converter, 250 samples per second |
+| **Regulators** | LT3042 × 2, LT3094 | Ultra-low-noise supplies for the analog front end (+2.5 V / −2.5 V) |
+| **D1** "Power" | Green LED | On when the shield gets 5 V from the Pi |
+| **D2** | Live LED | Status LED next to the ADS1299 |
+| **JMP1–JMP3** | 3 two-pin jumpers | Route to GPIO header pins 35, 33 and 31. Factory set: leave them fitted as supplied |
+| **TP1–TP3** | Test points | −2.5 V, 3.3 V, +2.5 V supply check (multimeter only, nobody connected) |
 
 ## Electrode connections
 
-PiEEG-8 has three kinds of electrode inputs.
+![PiEEG-8 electrode connections: Ref and Bias on the two top pins of J2, E1–E8 on the eight pins below](/images/hardware/2026/12/pieeg8_electrodes.webp)
+
+Every electrode goes to **its own pin**. There are three kinds of inputs:
 
 | Input | Count | Electrode | Purpose |
 |---|---|---|---|
-| **Channels 1–8** | 8 | Dry or wet Ag/AgCl, in the cap | Each channel measures the voltage between its electrode and the reference |
-| **Reference** | 1 | Ear clip on one earlobe | The common 0 µV point that all 8 channels are measured against |
+| **E1–E8** | 8 | Dry or wet Ag/AgCl, in the cap | Each channel measures the voltage between its electrode and the reference |
+| **Ref** | 1 | Ear clip on one earlobe | The common 0 µV point that all 8 channels are measured against |
 | **Bias** | 1 | Ear clip on the other earlobe | Actively drives the body to cancel common-mode noise such as 50/60 Hz mains hum |
 
-![Channels 1–8, reference and bias wiring from the cap to the PiEEG-8](/images/hardware/2026/10/pieeg8_connection.png)
+### Header J2 pin by pin
 
-The electrode header is a standard **2.54 mm** pin header, so most EEG cables with 2.54 mm (0.1") female connectors fit. Check the pitch before using a third-party cap. See [Cap](/hardware/accessories/cap).
+| Pin | Silkscreen | Connect | 10-20 site (default) |
+|:---:|---|---|---|
+| 10 (top) | **Ref** | Reference ear clip | Left earlobe (A1) |
+| 9 | **Biasout** | Bias ear clip | Right earlobe (A2) |
+| 8 | **E8** | Channel 8 | O2 |
+| 7 | **E7** | Channel 7 | O1 |
+| 6 | **E6** | Channel 6 | P8 |
+| 5 | **E5** | Channel 5 | P7 |
+| 4 | **E4** | Channel 4 | C4 |
+| 3 | **E3** | Channel 3 | C3 |
+| 2 | **E2** | Channel 2 | Fp2 |
+| 1 (bottom, square pad) | **E1** | Channel 1 | Fp1 |
 
-![2.54 mm electrode header used on PiEEG devices](/images/hardware/2025/05/app-1-2.png)
+The header is a standard **2.54 mm (0.1")** pitch, so most EEG cables with 2.54 mm female connectors fit. Check the pitch before using a third-party cap. See [Cap](/hardware/accessories/cap).
 
 <Callout type="info">
-  The **reference and bias clips matter most**. A loose ear clip makes every channel noisy at once. Clean the earlobe and make sure both clips sit firmly before you look at anything else.
+  The **reference and bias clips matter most**. A loose ear clip makes every channel noisy at once. Clean the earlobes and make sure both clips sit firmly before you look at anything else.
 </Callout>
 
 ## Default montage
 
-Place the electrodes on the 10-20 system. This 8-channel layout covers the front, centre, sides and back of the head, and it is the default channel naming used by BrainFlow for PiEEG.
+![PiEEG-8 default 10-20 montage: Fp1, Fp2, C3, C4, P7, P8, O1, O2, reference and bias on the earlobes](/images/hardware/2026/12/pieeg8_montage.webp)
+
+This 8-channel layout covers the front, centre, sides and back of the head. It is the default channel naming used by BrainFlow for PiEEG.
 
 | Channel | Position | Area | Good for |
 |---|---|---|---|
@@ -42,9 +72,7 @@ Place the electrodes on the 10-20 system. This 8-channel layout covers the front
 | 7 | **O1** | Back left | Alpha rhythm, vision |
 | 8 | **O2** | Back right | Alpha rhythm, vision |
 
-![International 10-20 electrode positions](/images/hardware/2024/08/New-Bitmap-Image-264x300.jpg)
-
-You can use any other positions. Just keep a note of which channel went where, because the software only knows channel numbers.
+You can use any other positions. Keep a note of which channel went where, because the software only knows channel numbers.
 
 ## Fitting the cap
 
@@ -52,32 +80,62 @@ You can use any other positions. Just keep a note of which channel went where, b
 2. Find **Cz** (halfway between nose and the back of the head, halfway between the ears) and align the cap with it.
 3. **Dry electrodes:** part the hair under each electrode so it touches the scalp.
 4. **Wet electrodes:** inject a small amount of conductive gel under each electrode and work it through the hair with the blunt syringe tip.
-5. Attach the ear clips to clean earlobes.
+5. Attach the ear clips to clean earlobes: **Ref** on one, **Bias** on the other.
 6. Ask the person to sit still and relax the face and jaw.
 
 ## Raspberry Pi pinout
 
+![PiEEG-8 Raspberry Pi pins: MOSI 19, MISO 21, SCLK 23, CE0 24, DRDY 37](/images/hardware/2026/12/pieeg8_gpio.webp)
+
 The shield talks to the Pi over **SPI0**. Five signal pins on the 40-pin header are used:
 
 | Header pin | Raspberry Pi GPIO | Signal | Direction |
-|---|---|---|---|
+|:---:|---|---|---|
 | **19** | GPIO 10 | SPI0 MOSI | Pi → ADS1299 |
 | **21** | GPIO 9 | SPI0 MISO (DOUT) | ADS1299 → Pi |
 | **23** | GPIO 11 | SPI0 SCLK | Pi → ADS1299 |
 | **24** | GPIO 8 | SPI0 CE0 (chip select) | Pi → ADS1299 |
-| **37** | GPIO 26 | DRDY (data ready) | ADS1299 → Pi |
-
-The shield also takes its power and ground from the header.
-
-![PiEEG-8 SPI and DRDY pins on the 40-pin header](/images/hardware/2026/10/pieeg8_pinout.png)
+| **37** | GPIO 26 | DRDY (data ready, active low) | ADS1299 → Pi |
+| 2, 4 / 1, 17 / GND | — | 5 V / 3.3 V / ground | Pi → shield |
 
 <Callout type="info">
   **DRDY** goes low each time a new sample is ready (250 times per second). Software waits for this edge, then reads 27 bytes over SPI. Details in [Specification](/hardware/devices/pieeg-8/specification#data-frame).
 </Callout>
 
-The other GPIO pins are not used by the shield. You can still use them for your own buttons, LEDs or triggers, as long as you can reach them with the shield mounted.
+The other GPIO pins are not used by the shield. You can use them for your own buttons, LEDs or triggers, as long as you can reach them with the shield mounted.
 
-## Manuals
+<Callout type="warning">
+  Never fit or remove the shield while the Pi is powered. Press it on evenly so every pin is fully seated, with pin 1 of the socket on pin 1 of the Pi header.
+</Callout>
 
-- [Quick-start manual (PDF)](https://github.com/pieeg-club/PiEEG-8/blob/main/Manual.%20Conenction%20and%20start%20-%20PiEEG1.pdf)
-- [Wet EEG cap: how to use it (PDF)](https://github.com/pieeg-club/PiEEG-8/blob/main/Wet%20EEG%20cap%20-%20How%20to%20use%20it.pdf)
+## Mounting and dimensions
+
+| Dimension | Value |
+|---|---|
+| Board | 65.14 × 56.20 mm, rounded corners, 1.6 mm FR-4 (PiEEG V2.1) |
+| Mounting holes | 4 × Ø 2.70 mm for M2.5 stand-offs, Raspberry Pi HAT pattern 58.0 × 48.8 mm |
+| Hole positions | A (3.58, 3.71) · B (61.59, 3.60) · C (3.59, 52.47) · D (61.61, 52.48) mm from the lower-left corner |
+| 40-pin socket | 2 × 20, 2.54 mm, extra-high stacking socket on the underside; pin 1 at X 8.62, Y 51.26 |
+| Electrode header J2 | 1 × 10, 2.54 mm at X 10.46, Y 15.0 (E1) to 37.7 (Ref) |
+| Jumpers JMP1–JMP3 | X 55.3 / 57.9, Y 32.2 · 37.1 · 41.9 |
+| Stacking height | The socket lifts the shield over the Pi's USB and Ethernet ports. The [printed case](https://pieeg.com/docs/pieeg-8/PE8-ENC-007_PiEEG-8_3D_Printed_Enclosure_Guide.pdf) adds 6 mm for the shield |
+
+<img src="/images/hardware/2026/12/pieeg8_board_top.webp" alt="PiEEG-8 board, top view" style={{width: "80%", minWidth: 240, display: "block", margin: "1.5rem auto"}} />
+
+## 3D model
+
+<Model3D src="/models/pieeg8.html" title="PiEEG-8 interactive 3D model" />
+
+## Documents (PDF)
+
+| Document | Doc. no. | Pages | Size |
+|---|---|---|---|
+| [PiEEG-8 Product Datasheet](https://pieeg.com/docs/pieeg-8/PE8-DS-001_PiEEG-8_Product_Datasheet.pdf) | PE8-DS-001 | 3 | 331 kB |
+| [PiEEG-8 Mechanical & Dimensional Drawing](https://pieeg.com/docs/pieeg-8/PE8-MD-002_PiEEG-8_Mechanical_Dimensional_Drawing.pdf) | PE8-MD-002 | 2 | 158 kB |
+| [PiEEG-8 PCB & Manufacturing Specification](https://pieeg.com/docs/pieeg-8/PE8-PCB-003_PiEEG-8_PCB_Manufacturing_Specification.pdf) | PE8-PCB-003 | 2 | 152 kB |
+| [PiEEG-8 Connector Pinout & Electrode Guide](https://pieeg.com/docs/pieeg-8/PE8-PIN-004_PiEEG-8_Connector_Pinout_Electrode_Guide.pdf) | PE8-PIN-004 | 2 | 286 kB |
+| [PiEEG-8 Quick Start & Safety Guide](https://pieeg.com/docs/pieeg-8/PE8-QSG-005_PiEEG-8_Quick_Start_Safety_Guide.pdf) | PE8-QSG-005 | 3 | 254 kB |
+| [PiEEG-8 Data Interface & Software Guide](https://pieeg.com/docs/pieeg-8/PE8-SW-006_PiEEG-8_Data_Interface_Software_Guide.pdf) | PE8-SW-006 | 4 | 828 kB |
+| [PiEEG-8 3D-Printed Enclosure Guide](https://pieeg.com/docs/pieeg-8/PE8-ENC-007_PiEEG-8_3D_Printed_Enclosure_Guide.pdf) | PE8-ENC-007 | 2 | 1.1 MB |
+
+Older manuals: [quick-start manual](https://github.com/pieeg-club/PiEEG-8/blob/main/Manual.%20Conenction%20and%20start%20-%20PiEEG1.pdf) · [wet EEG cap: how to use it](https://github.com/pieeg-club/PiEEG-8/blob/main/Wet%20EEG%20cap%20-%20How%20to%20use%20it.pdf)

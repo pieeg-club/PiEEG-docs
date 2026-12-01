@@ -1,13 +1,38 @@
 ---
 title: PiEEG Devices
-description: Browse hardware documentation for supported PiEEG devices.
+description: Compare PiEEG devices side by side and open setup, connection and software guidance for each one.
 ---
 
-import { Cards } from 'nextra/components'
+import { Cards, Callout } from 'nextra/components'
 
 # PiEEG Devices
 
-Choose a device to view setup, connection, and software guidance.
+Pick a device to see what's in the box, how to start, every connector and pin, software, recordings and the specification.
+
+<Callout type="warning">
+  PiEEG devices are **not medical devices**. While electrodes are on a person, run everything from a **battery**. Read the safety page of your device first.
+</Callout>
+
+## Compare
+
+| | Device | Channels | Converter | Host / link | Electrodes |
+|---|---|---|---|---|---|
+| <img src="/images/hardware/2026/12/pieeg8_board_3d.webp" alt="PiEEG-8" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**PiEEG-8**](/hardware/devices/pieeg-8) | 8 + Ref, Bias | ADS1299 | Raspberry Pi 4 / 5 | Cap + ear clips |
+| <img src="/images/hardware/2026/12/pieeg16_board_3d.webp" alt="PiEEG-16" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**PiEEG-16**](/hardware/devices/pieeg-16) | 16 + Ref, Bias | 2 × ADS1299 | Raspberry Pi 4 / 5 | Cap + ear clips |
+| <img src="/images/hardware/2026/12/jneeg_board.webp" alt="JNEEG" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**JNEEG**](/hardware/devices/jneeg) | 8 + Ref, Bias | ADS1299 | Jetson Nano | Cap + ear clips |
+| <img src="/images/hardware/2026/12/ardeeg_board.webp" alt="ardEEG" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**ardEEG**](/hardware/devices/ardeeg) | 8 + Ref, Bias | ADS1299 | Arduino UNO R4 WiFi | Cap + ear clips (shrouded header) |
+| <img src="/images/hardware/2026/12/ironbci8_board_3d.webp" alt="IronBCI-8" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**IronBCI-8**](/hardware/devices/ironbci) | 8 + Ref, Bias | ADS1299 | Bluetooth LE · LiPo | Cap or headset + ear clips |
+| <img src="/images/hardware/2026/12/microbci_board.webp" alt="MicroBCI" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**MicroBCI**](/hardware/devices/microbci) | 8 + Ref, Bias | ADS1299 | NUCLEO-WB55 · BLE | Cap + ear clips |
+| <img src="/images/hardware/2026/12/ironbci32_board_3d.webp" alt="IronBCI-32" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**IronBCI-32**](/hardware/devices/ironbci-32) | 32 + Ref, Bias | 4 × AD7771 | Laptop · USB | 32-ch cap + ear clips |
+| <img src="/images/hardware/2026/12/octopus16_board_3d.webp" alt="Octopus 16" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**Octopus 16**](/hardware/devices/Octopus_16) | 16 + REF, GND | 2 × ADS131M08 | XIAO ESP32-S3 · BLE | 18 dry pogo pins, no cap |
+| <img src="/images/hardware/2026/12/pieegxr_kit.webp" alt="PiEEG XR" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**PiEEG XR**](/hardware/devices/PiEEG_XR) | 8 (XR-16: 16) + Ref, Bias | ADS1299 | VR headset · BLE | 10 dry, in the face mask |
+| <img src="/images/hardware/2026/12/aura_vr.webp" alt="Aura VR" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**Aura VR**](/hardware/devices/Aura_VR) | 8 + Ref, Bias | ADS1299 | VR / PC · BLE | Bracelet electrodes, IMU |
+| <img src="/images/hardware/2026/12/octobio_kit_3d.webp" alt="OctoBio Kit" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**OctoBio Kit**](/hardware/devices/OctoBio_Kit) | 16 (Octopus 16) | 2 × ADS131M08 | Browser · BLE + USB | Octopus 16 + Arduino kit |
+| <img src="/images/hardware/2026/12/easyexg_board.webp" alt="EasyEXG" width="84" style={{maxWidth: 84, height: "auto"}} /> | [**EasyEXG**](/hardware/devices/easy_exg) | 1 (IN+, IN−, REF) | INA333 + OPA4388, analog | Any MCU ADC | 3-lead snap cable |
+
+Every device page has the same structure: **Intro → What's in the Box → How to Start → Connection & Pinout → Software → Signals → Specification → Troubleshooting → Safety**. The Connection & Pinout page shows one wire per electrode on the real board, a pin-by-pin table, the default montage, the host pins, dimensions, an interactive 3D model where one exists, and the PDF datasheets.
+
+## All devices
 
 <Cards>
   <Cards.Card title="PiEEG-8" href="/hardware/devices/pieeg-8" />
@@ -21,4 +46,11 @@ Choose a device to view setup, connection, and software guidance.
   <Cards.Card title="Octopus 16" href="/hardware/devices/Octopus_16" />
   <Cards.Card title="PiEEG XR" href="/hardware/devices/PiEEG_XR" />
   <Cards.Card title="OctoBio Kit" href="/hardware/devices/OctoBio_Kit" />
+  <Cards.Card title="EasyEXG" href="/hardware/devices/easy_exg" />
 </Cards>
+
+## Electrode placement
+
+![The 10-20 electrode system: all standard positions, with A1 and A2 on the earlobes](/images/hardware/2026/12/eeg_10_20.webp)
+
+All cap-based devices use the international **10-20 system**. Each device page shows its own default montage on this map.

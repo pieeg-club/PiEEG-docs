@@ -1,31 +1,58 @@
 ---
-title: "Electrodes & Pinout"
-description: "How to connect electrodes to ardEEG, a suggested 8-channel montage, and the Arduino pins the shield uses."
+title: "Connection & Pinout"
+description: "ardEEG connectors and pinout: the shrouded electrode header J3, reference and bias, a suggested 10-20 montage, the Arduino pins the shield uses, LEDs, test points and mounting dimensions."
 ---
 
 import { Callout } from 'nextra/components'
 
-# Electrodes & Pinout
+# Connection & Pinout
+
+## What's on the board
+
+![ardEEG shield on an Arduino UNO R4 WiFi, with the shrouded electrode header at the left](/images/hardware/2026/12/ardeeg_board.webp)
+
+| Label | Part | What it does |
+|---|---|---|
+| **J3** "1-8 Elec" | 1 × 10 shrouded header, 2.54 mm | Electrode inputs: E1–E8, Biasout, Ref. E1 nearest the bottom edge, Ref at the top |
+| **J2** | 10-pin stacking header | Arduino SCL, SDA, AREF, GND, D13–D8 (SPI on D13–D10) |
+| **J4** | 8-pin stacking header | Arduino D7–D0 (D7 = data ready) |
+| **J5** | 8-pin stacking header | Power: NC, IOREF, RESET, 3.3 V, 5 V, GND, GND, VIN |
+| **J6** | 6-pin stacking header | A0–A5, not used by the shield |
+| **ADS1299** | TI ADS1299 (TQFP-64) | 8-channel, 24-bit EEG converter, 250 samples per second |
+| **D1** "power" | LED | On when the shield is powered |
+| **D2** "connection" | LED | ADS1299 connected and running |
+| **J1** | 4-pin test socket | −2.5 V · +2.5 V · 3.2 V · GND supply check |
 
 ## Electrode connections
 
-ardEEG has three kinds of electrode inputs.
+![ardEEG electrode connections: Ref and Bias on pins 10 and 9 of the shrouded header J3, E1–E8 on pins 8 to 1](/images/hardware/2026/12/ardeeg_electrodes.webp)
+
+Every electrode goes to **its own pin**:
 
 | Input | Count | Electrode | Purpose |
 |---|---|---|---|
-| **Channels 1–8** | 8 | Dry or wet Ag/AgCl, in the cap | Each channel measures the voltage between its electrode and the reference |
-| **Reference** | 1 | Ear clip on one earlobe | The common 0 µV point that all 8 channels are measured against |
+| **E1–E8** | 8 | Dry or wet Ag/AgCl, in the cap | Each channel measures the voltage between its electrode and the reference |
+| **Ref** | 1 | Ear clip on one earlobe | The common 0 µV point that all 8 channels are measured against |
 | **Bias** | 1 | Ear clip on the other earlobe | Actively drives the body to cancel common-mode noise such as 50/60 Hz mains hum |
 
-![ardEEG wiring: channels 1–8, reference and bias](/images/hardware/2026/10/ardeeg_connection.png)
+### Header J3 pin by pin
 
-The electrode header is a standard **2.54 mm** pin header, so most EEG cables with 2.54 mm (0.1") female connectors fit. See [Cap](/hardware/accessories/cap).
+| Pin | Silkscreen | Connect |
+|:---:|---|---|
+| 10 (top) | **Ref** | Reference ear clip, one earlobe |
+| 9 | **Biasout** | Bias ear clip, the other earlobe |
+| 8 … 1 | **E8 … E1** | Channels 8 … 1 |
+| 1 (bottom, square pad) | **E1** | Channel 1 |
+
+The header is **shrouded**: plug the 2.54 mm (0.1") cable in straight. See [Cap](/hardware/accessories/cap).
 
 <Callout type="info">
   The **reference and bias clips matter most**. A loose ear clip makes every channel noisy at once. Clean the earlobes and make sure both clips sit firmly.
 </Callout>
 
 ## Suggested montage
+
+![ardEEG suggested 10-20 montage: F7, Fz, F8, C3, C4, T5, Pz, T6, reference and bias on the earlobes](/images/hardware/2026/12/ardeeg_montage.webp)
 
 These 8 positions spread across the front, centre, sides and back of the head:
 
@@ -34,29 +61,64 @@ These 8 positions spread across the front, centre, sides and back of the head:
 | **F7**, **F8** | Front left and right, side | Eye movement, frontal activity |
 | **Fz** | Front centre | Blinks, attention; used for the example recordings |
 | **C3**, **C4** | Centre left and right | Motor activity (hands) |
-| **T5**, **T6** | Back left and right, side | Temporal activity |
+| **T5**, **T6** | Back left and right, side (P7 / P8 in newer naming) | Temporal activity |
 | **Pz** | Back centre, top | Alpha rhythm |
 
-![8-electrode arrangement on the 10-20 system, and the assembled kit](/images/hardware/2026/10/ardeeg_montage.jpg)
-
-Assign them to channels 1–8 in any order, and keep a note of which channel went where.
+Assign them to channels 1–8 in any order, and keep a note of which channel went where. The diagrams use F7, Fz, F8, C3, C4, T5, Pz, T6 for channels 1–8.
 
 ## Arduino pinout
 
+![ardEEG Arduino pins: SCK D13, MISO D12, MOSI D11, CS D10, DRDY D7, power from 5V, 3V3 and GND](/images/hardware/2026/12/ardeeg_pins.webp)
+
 The shield uses only these Arduino pins, plus power and ground:
 
-| Arduino pin | Signal |
-|---|---|
-| **D13** | SPI clock (SCK) |
-| **D12** | SPI MISO (data from the ADS1299) |
-| **D11** | SPI MOSI (data to the ADS1299) |
-| **D10** | Chip select |
-| **D7** | DRDY: *data ready* from the ADS1299 |
+| Arduino pin | Signal | Direction |
+|:---:|---|---|
+| **D13** | SPI clock (SCK) | Arduino → ADS1299 |
+| **D12** | SPI MISO (DOUT) | ADS1299 → Arduino |
+| **D11** | SPI MOSI (DIN) | Arduino → ADS1299 |
+| **D10** | Chip select (CS) | Arduino → ADS1299 |
+| **D7** | DRDY: data ready, active low, 250 times per second | ADS1299 → Arduino |
+| 5V / 3V3 / GND | Power | Arduino → shield |
 
-![ardEEG pins on the Arduino headers](/images/hardware/2026/10/ardeeg_pinout.png)
-
-All other pins are free for your own sensors, buttons or outputs.
+All other pins (D0–D6, D8, D9, A0–A5, SCL/SDA) are free for your own sensors, buttons, LEDs or motors. The long-leg stacking headers keep the Arduino pins reachable from the top.
 
 <Callout type="info">
-  **DRDY** goes low each time a new sample is ready (250 times per second). The sketch waits for that edge, then reads 27 bytes over SPI. Details in [Specification](/hardware/devices/ardeeg/specification#data-format).
+  **DRDY** goes low each time a new sample is ready. The sketch waits for that edge, then reads 27 bytes over SPI. Details in [Specification](/hardware/devices/ardeeg/specification#data-format).
 </Callout>
+
+<Callout type="warning">
+  Fit or remove the shield only with the Arduino unpowered. Line up all four headers and press down evenly; do not bend the legs.
+</Callout>
+
+## LEDs and test points
+
+| LED / pin | Meaning or expected value | Use |
+|---|---|---|
+| **D1** "power" | On: shield powered | First check after power-on |
+| **D2** "connection" | On: ADS1299 connected and running | The sketch is talking to the chip |
+| **J1** −2.5V / 2.5V / 3.2V | ≈ −2.5 V / +2.5 V / 3.2 V | Supply check against **J1** gnd |
+
+Measure J1 with a multimeter only, with no electrodes on anyone. Do not draw current from the test points.
+
+## Mounting and dimensions
+
+| Dimension | Value |
+|---|---|
+| Board | 68.60 × 53.30 mm, Arduino UNO outline (ardEEG V1.0) |
+| Mounting holes | 4 × Ø 3.18 mm (Arduino UNO pattern): A (14.01, 2.55) · B (15.28, 50.81) · C (66.08, 7.63) · D (66.08, 35.57) mm from the lower-left corner |
+| Electrode header J3 | X 13.82 mm; Y 15.34 (E1) … 38.00 mm (Ref) |
+| Digital headers | J2 Y 50.81, X 18.78 (SCL) … 41.64 mm (D8) · J4 Y 50.81, X 45.76 (D7) … 63.54 mm (D0) |
+| Power / analog headers | J5 Y 2.55, X 27.98 … 45.76 mm · J6 Y 2.55, X 50.84 … 63.54 mm |
+| Test header J1 | Y 31.64 mm; X 39.93 … 47.56 mm |
+
+## Documents (PDF)
+
+| Document | Doc. no. | Pages | Size |
+|---|---|---|---|
+| [ardEEG Product Datasheet](https://pieeg.com/docs/ardeeg/AE-DS-001_ardEEG_Product_Datasheet.pdf) | AE-DS-001 | 3 | 367 kB |
+| [ardEEG Mechanical & Dimensional Drawing](https://pieeg.com/docs/ardeeg/AE-MD-002_ardEEG_Mechanical_Dimensional_Drawing.pdf) | AE-MD-002 | 2 | 318 kB |
+| [ardEEG PCB & Manufacturing Specification](https://pieeg.com/docs/ardeeg/AE-PCB-003_ardEEG_PCB_Manufacturing_Specification.pdf) | AE-PCB-003 | 2 | 194 kB |
+| [ardEEG Connector Pinout & Electrode Guide](https://pieeg.com/docs/ardeeg/AE-PIN-004_ardEEG_Connector_Pinout_Electrode_Guide.pdf) | AE-PIN-004 | 2 | 293 kB |
+| [ardEEG Quick Start & Safety Guide](https://pieeg.com/docs/ardeeg/AE-QSG-005_ardEEG_Quick_Start_Safety_Guide.pdf) | AE-QSG-005 | 3 | 260 kB |
+| [ardEEG Data Interface & Software Guide](https://pieeg.com/docs/ardeeg/AE-SW-006_ardEEG_Data_Interface_Software_Guide.pdf) | AE-SW-006 | 3 | 392 kB |

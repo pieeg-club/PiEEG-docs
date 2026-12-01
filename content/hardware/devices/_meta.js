@@ -10,5 +10,6 @@ export default {
   "Octopus_16": "Octopus 16",
   "PiEEG_XR": "PiEEG XR",
   "Aura_VR": "Aura VR",
-  "OctoBio_Kit": "OctoBio Kit"
+  "OctoBio_Kit": "OctoBio Kit",
+  "easy_exg": "EasyEXG"
 }

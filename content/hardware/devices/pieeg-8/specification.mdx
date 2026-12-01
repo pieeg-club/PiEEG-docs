@@ -9,7 +9,7 @@ import { Callout } from 'nextra/components'
 
 Everything you need to know about the hardware, plus the low-level details for writing your own driver.
 
-![PiEEG-8 shield](/images/hardware/2026/10/pieeg8_board.jpg)
+<img src="/images/hardware/2026/12/pieeg8_board_top.webp" alt="PiEEG-8 shield, top view" style={{width: "80%", minWidth: 240, display: "block", margin: "1.5rem auto"}} />
 
 ## Hardware
 
@@ -51,7 +51,7 @@ Everything you need to know about the hardware, plus the low-level details for w
 | 24 | GPIO 8 | SPI0 CE0 |
 | 37 | GPIO 26 | DRDY (active low) |
 
-![PiEEG-8 pins on the Raspberry Pi header](/images/hardware/2026/10/pieeg8_pinout.png)
+![PiEEG-8 Raspberry Pi pins: MOSI 19, MISO 21, SCLK 23, CE0 24, DRDY 37](/images/hardware/2026/12/pieeg8_gpio.webp)
 
 | Pi | GPIO chip for DRDY |
 |---|---|
@@ -82,7 +82,6 @@ Each time DRDY goes low, read **27 bytes**:
 
 Each channel is a 24-bit, big-endian, two's-complement value. At 250 SPS you get 250 frames per second.
 
-![PiEEG-8 27-byte data frame](/images/hardware/2026/10/pieeg8_protocol.png)
 
 ## Converting to microvolts
 

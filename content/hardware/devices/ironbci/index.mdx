@@ -49,7 +49,9 @@ Three stacked boards, one battery, no cables to the computer.
 2. **Send:** the STM32 on the BLE board streams each sample over Bluetooth Low Energy.
 3. **Use:** open it in the browser, on an Android phone, or in your own Python or JavaScript code.
 
-![The three IronBCI-8 boards: ADC, BLE and power](/images/hardware/2026/10/ironbci8_boards.jpg)
+<Model3D src="/models/ironbci8.html" title="IronBCI-8 interactive 3D model" caption="Drag to rotate · Explode separates the three boards" />
+
+Every connector, switch and LED is described in [Connection & Pinout](/hardware/devices/ironbci/connections).
 
 ## IronBCI-8 or PiEEG-8?
 
@@ -78,18 +80,17 @@ See real recordings in [Signals & Projects](/hardware/devices/ironbci/examples).
 <Cards>
   <Cards.Card title="What's in the Box" href="/hardware/devices/ironbci/required-equipment" />
   <Cards.Card title="How to Start" href="/hardware/devices/ironbci/setup" />
-  <Cards.Card title="Electrodes & Battery" href="/hardware/devices/ironbci/connections" />
+  <Cards.Card title="Connection & Pinout" href="/hardware/devices/ironbci/connections" />
   <Cards.Card title="Software" href="/hardware/devices/ironbci/software" />
 </Cards>
 
 ## Videos
 
-| | |
+| Video | What it shows |
 |---|---|
-| [![IronBCI device introduction](/images/hardware/2026/10/ironbci8_video_intro.jpg)](https://youtu.be/gWpfsLuq_eE) | [![Testing the mobile SDK app with IronBCI](/images/hardware/2026/10/ironbci8_video_mobile.jpg)](https://youtu.be/mxDg8fcnsZc) |
-| [Device introduction](https://youtu.be/gWpfsLuq_eE) | [Mobile SDK app test](https://youtu.be/mxDg8fcnsZc) |
-| [![How to program IronBCI](/images/hardware/2026/10/ironbci8_video_sdk.jpg)](https://www.youtube.com/watch?v=iHrR5pZpmRM) | |
-| [How to program a BCI with IronBCI](https://www.youtube.com/watch?v=iHrR5pZpmRM) | |
+| [Device introduction](https://youtu.be/gWpfsLuq_eE) | The boards, electrodes and a first recording |
+| [Mobile SDK app test](https://youtu.be/mxDg8fcnsZc) | Streaming to the Android app |
+| [How to program a BCI with IronBCI](https://www.youtube.com/watch?v=iHrR5pZpmRM) | Using the Python SDK |
 
 ## Related
 
@@ -97,6 +98,7 @@ See real recordings in [Signals & Projects](/hardware/devices/ironbci/examples).
 - [PiEEG Server](/software/getting-started/installation#ironbci--eareeg-support): `pip install pieeg-server[ironbci]`
 - [JavaScript SDK](/software/api/javascript-sdk): `ironbci-8` is the default board
 - [GitHub: ironbci](https://github.com/pieeg-club/ironbci): Python SDK, Android app, datasets
+- [Datasheets and drawings (PDF)](/hardware/devices/ironbci/connections#documents-pdf)
 - [3D-printable headset](https://github.com/pieeg-club/ironbci_3D_EEG_Printable_Headset): a wearable frame for IronBCI
 
 ## Citation

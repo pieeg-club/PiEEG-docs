@@ -1,6 +1,6 @@
 ---
 title: "Mask & Electrodes"
-description: "The PiEEG XR silicone mask, the position of its 10 dry Ag/AgCl electrodes, how the mask and BCI box attach to the headset, and how to get good contact."
+description: "PiEEG XR face mask and BCI box: where the 10 dry electrodes sit, how they map to header J3.3 of the IronBCI-16 module, the USB-C power input, the SWD header, and getting good contact."
 ---
 
 import { Callout } from 'nextra/components'
@@ -10,9 +10,9 @@ import { Callout } from 'nextra/components'
 PiEEG XR has two parts that attach to your headset:
 
 1. A **silicone face mask** with built-in electrodes. It replaces (or sits inside) the headset's facial interface and touches your forehead and temples.
-2. A **BCI box**, connected to the mask by a cable and held by the head strap. It holds the amplifier and the Bluetooth controller.
+2. A **BCI box**, connected to the mask by a cable and held by the head strap. It holds the IronBCI-16 module: an ADC board (2 × ADS1299) and an MCU board (STM32WB55, Bluetooth LE).
 
-![PiEEG XR: mask and BCI box](/images/hardware/2026/10/pieegxr_back.jpg)
+![PiEEG XR: face mask, cable and BCI box on a headset](/images/hardware/2026/12/pieegxr_kit.webp)
 
 ## Electrodes
 
@@ -22,23 +22,30 @@ The mask has **10 flat dry silver / silver-chloride (Ag/AgCl) electrodes**. They
 
 | Electrode | Count | Purpose |
 |---|---|---|
-| **Channels 1–8** | 8 | Signal electrodes on the forehead and temples |
-| **Reference** | 1 | The common 0 µV point for all channels, centre-left of the forehead |
+| **Ch1–Ch8** | 8 | Signal electrodes on the forehead and temples |
+| **Ref** | 1 | The common 0 µV point for all channels, centre-left of the forehead |
 | **Bias** | 1 | Cancels common-mode noise such as mains hum, centre-right of the forehead |
 
 ## Electrode layout
 
-The electrodes sit in 10 holes (1 mm) around the top of the mask:
+![PiEEG XR electrode connections: each mask electrode wired to its own pin of J3.3 — Ch1–Ch8 to E1–E8, Bias to pin 9, Ref to pin 10](/images/hardware/2026/12/pieegxr_electrodes.webp)
 
-![PiEEG XR electrode positions on the mask](/images/hardware/2026/10/pieegxr_electrode_map.png)
+The electrodes sit in 10 holes (Ø 1 mm) around the top of the mask. Each one has **its own lead** in the mask cable and its own pin on header **J3.3** of the ADC board inside the BCI box.
 
-| Position on the mask (as drawn) | Electrodes | Picks up |
-|---|---|---|
-| **Left side**, lower and upper | Ch1, Ch2 | Temple: eye movement, jaw and temple muscles |
-| **Left forehead** | Ch3, Ch4 | Frontal EEG, blinks |
-| **Centre forehead** | Ref, Bias | Reference and bias |
-| **Right forehead** | Ch5, Ch6 | Frontal EEG, blinks |
-| **Right side**, upper and lower | Ch7, Ch8 | Temple: eye movement, jaw and temple muscles |
+| Position on the mask (skin side facing you) | Electrode | J3.3 pin | Module input | Picks up |
+|---|---|:---:|---|---|
+| **Left side**, lower | Ch1 | 1 (square pad) | E1 | Temple: eye movement, jaw and temple muscles |
+| **Left side**, upper | Ch2 | 2 | E2 | Temple: eye movement, jaw and temple muscles |
+| **Left forehead**, outer | Ch3 | 3 | E3 | Frontal EEG, blinks |
+| **Left forehead**, inner | Ch4 | 4 | E4 | Frontal EEG, blinks |
+| **Right forehead**, inner | Ch5 | 5 | E5 | Frontal EEG, blinks |
+| **Right forehead**, outer | Ch6 | 6 | E6 | Frontal EEG, blinks |
+| **Right side**, upper | Ch7 | 7 | E7 | Temple: eye movement, jaw and temple muscles |
+| **Right side**, lower | Ch8 | 8 | E8 | Temple: eye movement, jaw and temple muscles |
+| **Centre forehead**, right | Bias | 9 | BIAS | Bias drive (common-mode rejection) |
+| **Centre forehead**, left | Ref | 10 | REF | Reference for all channels |
+
+Ch1–Ch8 land on E1–E8 of ADS1299 #1. On **PiEEG XR-16** the extra electrodes use E9–E16 on header **J3.4** (ADS1299 #2, pins 1 … 8 = E16 … E9). Left and right are as drawn by PiEEG; exact positions follow the headset model.
 
 Because all electrodes are on the front of the head, PiEEG XR is strongest at **frontal EEG, blinks, eye movements and facial expressions**. The classic eyes-closed alpha test needs electrodes at the back of the head, which only the academic version has.
 
@@ -51,6 +58,30 @@ Because all electrodes are on the front of the head, PiEEG XR is strongest at **
 **The BCI box** sits against the back of the headset, held in place by the head strap.
 
 ![Mounting the BCI box](/images/hardware/2026/10/pieegxr_mount_steps.jpg)
+
+## Power input
+
+| Item | Detail |
+|---|---|
+| **Connector** | USB-C socket on the BCI box |
+| **Voltage** | 5 V from a power bank or a battery head strap |
+| **Cable** | USB-A to USB-C works most reliably |
+| **Inside the box** | 2 wires to the module's 5 V input |
+
+<Callout type="info">
+  **USB-C to USB-C may not work.** Some USB-C supplies only switch on after USB-C power negotiation, so the box gets no power. Use a USB-A to USB-C cable first.
+</Callout>
+
+## SWD header (firmware)
+
+| Pin | Signal | ST-Link V2 |
+|:---:|---|---|
+| 1 | RST | RST (NRST) |
+| 2 | SWDIO | SWDIO |
+| 3 | GND | GND |
+| 4 | SWCLK | SWCLK |
+
+The 4-pin angled header is on the MCU board, reached by opening the lid of the box. Pin 1 (RST) is marked on the board. Flash only with the mask off the face. Full procedure: [Firmware & Service](/hardware/devices/PiEEG_XR/Service).
 
 ## Getting good contact
 
@@ -65,3 +96,28 @@ Because all electrodes are on the front of the head, PiEEG XR is strongest at **
 - **Clean the electrodes** with an alcohol pad after each use.
 
 ![Inside of the mask](/images/hardware/2026/10/pieegxr_mask_inside.jpg)
+
+## IronBCI-16 module
+
+| Dimension | Value |
+|---|---|
+| Boards | ADC board (2 × ADS1299, J3.3 and J3.4 electrode headers) and MCU board (STM32WB55, Micro-USB, BLE), both Ø 50.0 mm, 1.6 mm |
+| Mounting holes | 4 × Ø 3.0 mm at (±14.93, ±16.52) mm from the centre, M2 × 3 mm spacers |
+| Board-to-board | 7-pin signal header and 2-pin power header |
+| Enclosure | Round 3D-printed box with screw lid, held between the headset and the rear head strap. Inner diameter must be above 50 mm plus clearance |
+| Mask | Silicone, 10 electrode holes Ø 1 mm, made for one headset model, clips in with 4 buckles |
+
+## 3D model
+
+<Model3D src="/models/pieegxr.html" title="PiEEG XR interactive 3D model" caption="Drag to rotate · Face side shows the electrodes · Explode opens the BCI box" />
+
+## Documents (PDF)
+
+| Document | Doc. no. | Pages | Size |
+|---|---|---|---|
+| [PiEEG XR Product Datasheet](https://pieeg.com/docs/pieeg-xr/XR-DS-001_PiEEG-XR_Product_Datasheet.pdf) | XR-DS-001 | 3 | 529 kB |
+| [PiEEG XR Mechanical & Assembly Drawing](https://pieeg.com/docs/pieeg-xr/XR-MD-002_PiEEG-XR_Mechanical_Assembly_Drawing.pdf) | XR-MD-002 | 4 | 288 kB |
+| [PiEEG XR PCB & Manufacturing Specification](https://pieeg.com/docs/pieeg-xr/XR-PCB-003_PiEEG-XR_PCB_Manufacturing_Specification.pdf) | XR-PCB-003 | 2 | 339 kB |
+| [PiEEG XR Mask, Electrode & Connector Guide](https://pieeg.com/docs/pieeg-xr/XR-PIN-004_PiEEG-XR_Mask_Electrode_Connector_Guide.pdf) | XR-PIN-004 | 3 | 382 kB |
+| [PiEEG XR Quick Start & Safety Guide](https://pieeg.com/docs/pieeg-xr/XR-QSG-005_PiEEG-XR_Quick_Start_Safety_Guide.pdf) | XR-QSG-005 | 3 | 394 kB |
+| [PiEEG XR Bluetooth Interface & Software Guide](https://pieeg.com/docs/pieeg-xr/XR-SW-006_PiEEG-XR_Bluetooth_Interface_Software_Guide.pdf) | XR-SW-006 | 3 | 371 kB |

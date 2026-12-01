@@ -1,47 +1,74 @@
 ---
-title: "Electrodes & Mounting"
-description: "How to mount MicroBCI on the NUCLEO-WB55 and connect electrodes, reference and bias, with a suggested 8-channel montage."
+title: "Connection & Pinout"
+description: "MicroBCI connectors and pinout: mounting on the NUCLEO-WB55, the electrode header J3, reference and bias, the default 10-20 montage, the ST morpho pins the shield uses, LEDs, test points and dimensions."
 ---
 
 import { Callout } from 'nextra/components'
 
-# Electrodes & Mounting
+# Connection & Pinout
+
+## What's on the board
+
+<img src="/images/hardware/2026/12/microbci_board.webp" alt="MicroBCI shield on a NUCLEO-WB55, with the right-angle electrode header at the left" style={{width: "60%", minWidth: 240, display: "block", margin: "1.5rem auto"}} />
+
+| Label | Part | What it does |
+|---|---|---|
+| **J3** "1-8 Elec" | 1 × 10 right-angle header, 2.54 mm | Electrode inputs: E1–E8, Biasout, Ref. E1 nearest the bottom edge, Ref at the top |
+| **CN10** socket | 2 × 19, 2.54 mm | Onto ST morpho CN10: CS, MISO, MOSI, DRDY |
+| **CN7** socket | 2 × 19, 2.54 mm | Onto ST morpho CN7: SCK, 5 V, GND |
+| **ADS1299** | TI ADS1299 (TQFP-64) | 8-channel, 24-bit EEG converter, 250 samples per second |
+| **D4** "Power" | LED | On when the shield is powered |
+| **D3** | Status LED | Next to the ADS1299 |
+| **TP1–TP3** | Test points | −2.5 V · 3.3 V · +2.5 V supply check |
 
 ## Mounting on the Nucleo
 
-MicroBCI plugs onto the **NUCLEO-WB55** headers. Unplug the board first, line the shield up with the end pin marked by the arrow, and press it down evenly.
+MicroBCI plugs onto the **NUCLEO-WB55** morpho headers. Unplug the board first, line the shield up with the end pin marked by the arrow, and press it down evenly.
 
 ![MicroBCI alignment on the NUCLEO-WB55: the arrow marks the end pin](/images/hardware/2026/10/microbci_alignment.jpg)
 
 <Callout type="warning">
-  **Pay attention to the right connection.** If the shield is shifted by one pin, the board won't read the ADS1299. Check the alignment against the photo every time you mount it.
+  **Pay attention to the right connection.** If the shield is shifted by one pin, the board won't read the ADS1299. Check the alignment against the photo every time you mount it, with the Nucleo unpowered.
 </Callout>
 
-![MicroBCI mounted on the NUCLEO-WB55](/images/hardware/2026/10/microbci_board.jpg)
-
-The pins the Nucleo uses are shown in the official board documents in the repository: [NUCLEO-WB55 schematic](https://github.com/pieeg-club/MicroBCI/blob/main/datasheet/mb1355-wb55rg-d01_schematic.pdf) and [Nucleo kit datasheet](https://github.com/pieeg-club/MicroBCI/blob/main/datasheet/Nucleo%20Kit%20Datasheet.pdf).
+The shield has no mounting holes: the two morpho sockets hold it. The Nucleo pins are documented in the [NUCLEO-WB55 schematic](https://github.com/pieeg-club/MicroBCI/blob/main/datasheet/mb1355-wb55rg-d01_schematic.pdf) and the [Nucleo kit datasheet](https://github.com/pieeg-club/MicroBCI/blob/main/datasheet/Nucleo%20Kit%20Datasheet.pdf).
 
 ## Electrode connections
 
-MicroBCI has three kinds of electrode inputs.
+![MicroBCI electrode connections: Ref and Bias on pins 10 and 9 of J3, E1–E8 on pins 8 to 1](/images/hardware/2026/12/microbci_electrodes.webp)
+
+Every electrode goes to **its own pin**:
 
 | Input | Count | Electrode | Purpose |
 |---|---|---|---|
-| **Channels 1–8** | 8 | Dry or wet Ag/AgCl, in the cap | Each channel measures the voltage between its electrode and the reference |
-| **Reference** | 1 | Ear clip on one earlobe | The common 0 µV point that all 8 channels are measured against |
+| **E1–E8** | 8 | Dry or wet Ag/AgCl, in the cap | Each channel measures the voltage between its electrode and the reference |
+| **Ref** | 1 | Ear clip on one earlobe | The common 0 µV point that all 8 channels are measured against |
 | **Bias** | 1 | Ear clip on the other earlobe | Actively drives the body to cancel common-mode noise such as 50/60 Hz mains hum |
 
-![MicroBCI wiring: cap, reference, bias and channels 1–8](/images/hardware/2026/10/microbci_connection.png)
+### Header J3 pin by pin
 
-The electrode header is a standard **2.54 mm** pin header, so most EEG cables with 2.54 mm (0.1") female connectors fit. Kits: [dry-electrode EEG cap](https://pieeg.com/cap-eeg-kit/), [wet-electrode EEG cap](https://pieeg.com/cap-eeg-kit-8-channels-with-wet-electrodes/), [EMG / ECG kit](https://pieeg.com/kit-to-measure-emg-ecg-ekg/).
+| Pin | Silkscreen | Connect | 10-20 site (default) |
+|:---:|---|---|---|
+| 10 (top) | **Ref** | Reference ear clip | Left earlobe (A1) |
+| 9 | **Biasout** | Bias ear clip | Right earlobe (A2) |
+| 8 | **E8** | Channel 8 | O2 |
+| 7 | **E7** | Channel 7 | O1 |
+| 6 | **E6** | Channel 6 | P8 |
+| 5 | **E5** | Channel 5 | P7 |
+| 4 | **E4** | Channel 4 | C4 |
+| 3 | **E3** | Channel 3 | C3 |
+| 2 | **E2** | Channel 2 | Fp2 |
+| 1 (bottom, square pad) | **E1** | Channel 1 | Fp1 |
+
+**For EMG or ECG**, place the 8 electrodes over the muscles (or on the chest) you want to measure, with the reference and bias on a bony spot nearby, such as the wrist or elbow.
 
 <Callout type="info">
   The **reference and bias clips matter most**. A loose ear clip makes every channel noisy at once. Clean the earlobes and make sure both clips sit firmly.
 </Callout>
 
-## Suggested montage
+## Default montage
 
-Place the electrodes on the 10-20 system. This layout is the PiEEG 8-channel default:
+![MicroBCI default 10-20 montage: Fp1, Fp2, C3, C4, P7, P8, O1, O2, reference and bias on the earlobes](/images/hardware/2026/12/microbci_montage.webp)
 
 | Channel | Position | Area | Good for |
 |---|---|---|---|
@@ -54,8 +81,54 @@ Place the electrodes on the 10-20 system. This layout is the PiEEG 8-channel def
 | 7 | **O1** | Back left | Alpha rhythm, vision |
 | 8 | **O2** | Back right | Alpha rhythm, vision |
 
-![International 10-20 electrode positions](/images/hardware/2024/08/New-Bitmap-Image-264x300.jpg)
-
 You can use any other positions. Keep a note of which channel went where.
 
-**For EMG or ECG**, place the 8 electrodes over the muscles (or on the chest) you want to measure, with the reference and bias on a bony spot nearby, such as the wrist or elbow.
+## Nucleo-WB55 pinout
+
+![MicroBCI Nucleo pins: CS on CN10-11, MISO CN10-13, MOSI CN10-15, DRDY CN10-19, GND CN7-8, 5 V CN7-18, SCK CN7-32](/images/hardware/2026/12/microbci_pins.webp)
+
+| Morpho pin | STM32WB55 | Signal | Arduino® equivalent | Direction |
+|---|---|---|---|---|
+| **CN7-32** | PA1 | SPI1 SCK | A2 | MCU → ADS1299 |
+| **CN10-13** | PA6 | SPI1 MISO (DOUT) | D12 | ADS1299 → MCU |
+| **CN10-15** | PA7 | SPI1 MOSI (DIN) | D11 | MCU → ADS1299 |
+| **CN10-11** | PA5 | Chip select (GPIO) | D13 | MCU → ADS1299 |
+| **CN10-19** | PA9 | DRDY: data ready, active low | D9 | ADS1299 → MCU |
+| **CN7-18** / **CN7-8** | — | 5 V / GND | 5V / GND | Power to the shield |
+
+If you write your own firmware, keep PA1, PA5, PA6, PA7 and PA9 free for the shield. CN10-15 and CN7-32 must stay on their default solder-bridge settings (PA7, PA1).
+
+## LEDs and test points
+
+| LED / point | Meaning or expected value | Use |
+|---|---|---|
+| **D4** "Power" | On: shield powered | First check after power-on |
+| **D3** | Status, next to the ADS1299 | Activity |
+| **TP1** | ≈ −2.5 V | Supply check |
+| **TP2** | ≈ 3.3 V | Supply check |
+| **TP3** | ≈ +2.5 V | Supply check |
+
+Measure against GND (CN7 pin 8) with a multimeter only, with no electrodes on anyone. Do not draw current from the test points.
+
+## Dimensions
+
+| Dimension | Value |
+|---|---|
+| Board | 64.54 × 70.14 mm, contoured: side notches clear parts of the NUCLEO-WB55 (MicroBCI V1.0) |
+| Mounting | No holes, held by the two morpho sockets |
+| CN10 socket | X 13.73–59.45 mm; Y 64.37 (odd) / 66.91 mm (even); pin 1 square, left end, inner row |
+| CN7 socket | X 13.73–59.45 mm; Y 3.41 (odd) / 5.95 mm (even); pin 1 square, left end, outer row |
+| Electrode header J3 | X 13.84 mm; Y 21.10 (E1) … 43.76 mm (Ref) |
+| Test points | TP1 (33.1, 37.9) · TP2 (21.1, 37.5) · TP3 (32.8, 41.0) mm |
+| LEDs | D4 (10.5, 50.7) · D3 (45.3, 25.0) mm |
+
+## Documents (PDF)
+
+| Document | Doc. no. | Pages | Size |
+|---|---|---|---|
+| [MicroBCI Product Datasheet](https://pieeg.com/docs/microbci/MB-DS-001_MicroBCI_Product_Datasheet.pdf) | MB-DS-001 | 3 | 681 kB |
+| [MicroBCI Mechanical & Dimensional Drawing](https://pieeg.com/docs/microbci/MB-MD-002_MicroBCI_Mechanical_Dimensional_Drawing.pdf) | MB-MD-002 | 2 | 320 kB |
+| [MicroBCI PCB & Manufacturing Specification](https://pieeg.com/docs/microbci/MB-PCB-003_MicroBCI_PCB_Manufacturing_Specification.pdf) | MB-PCB-003 | 2 | 339 kB |
+| [MicroBCI Connector Pinout & Electrode Guide](https://pieeg.com/docs/microbci/MB-PIN-004_MicroBCI_Connector_Pinout_Electrode_Guide.pdf) | MB-PIN-004 | 2 | 479 kB |
+| [MicroBCI Quick Start & Safety Guide](https://pieeg.com/docs/microbci/MB-QSG-005_MicroBCI_Quick_Start_Safety_Guide.pdf) | MB-QSG-005 | 3 | 210 kB |
+| [MicroBCI Firmware, Bluetooth & Software Guide](https://pieeg.com/docs/microbci/MB-SW-006_MicroBCI_Firmware_Bluetooth_Software_Guide.pdf) | MB-SW-006 | 3 | 299 kB |

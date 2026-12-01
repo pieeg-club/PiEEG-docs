@@ -11,7 +11,7 @@ import { Cards, Callout } from 'nextra/components'
 
 Octopus 16 packs sixteen EEG electrodes, a reference and a ground into a single **26 mm** round board: a cluster of spring-loaded **pogo pins** that press through the hair onto the scalp. No gel, no cap and no ear clips. Two Texas Instruments **ADS131M08** converters measure all 16 channels, and a **Seeed Studio XIAO ESP32-S3** on top streams them over **Bluetooth LE** straight to the browser.
 
-![Octopus 16 with the XIAO ESP32-S3 mounted](/images/hardware/2026/10/octopus16_render.jpg)
+<img src="/images/hardware/2026/12/octopus16_xiao.webp" alt="Octopus 16 with the XIAO ESP32-S3 mounted" style={{width: "44%", minWidth: 240, display: "block", margin: "1.5rem auto"}} />
 
 <Callout type="warning">
   Octopus 16 is **not a medical device**. While it's on a head, it runs from a **power bank only**, never plugged into a computer or a wall charger. Read [Safety](/hardware/devices/Octopus_16/safety) before the first recording.
@@ -30,6 +30,12 @@ Octopus 16 packs sixteen EEG electrodes, a reference and a ground into a single 
 | **Wireless** | Bluetooth LE 5, appears as `Octopus-16-XXXX` |
 | **Power** | Small 5 V power bank, battery only while worn |
 | **Software** | PiEEG Cloud, octoBridge, JavaScript SDK, Python SDK |
+
+## The board
+
+<Model3D src="/models/octopus16.html" title="Octopus 16 interactive 3D model" caption="Drag to rotate · Pins shows the electrode side · XIAO adds the controller" />
+
+Which pin is which channel: [Pins & Placement](/hardware/devices/Octopus_16/connections).
 
 ## How it works
 
@@ -89,6 +95,7 @@ See real recordings in [Signals & Datasets](/hardware/devices/Octopus_16/example
 - [PiEEG Cloud](/cloud): dashboards, experiences and Buddy AI in the browser
 - [JavaScript SDK](/software/api/javascript-sdk): `device: 'octopus-16'`
 - [GitHub: Octopus_16](https://github.com/pieeg-club/Octopus_16): firmware source, Python SDK, datasets
+- [Datasheets and drawings (PDF)](/hardware/devices/Octopus_16/connections#documents-pdf)
 - 3D models on Thingiverse: [Octopus 16](https://www.thingiverse.com/thing:7386761) · [boxes](https://www.thingiverse.com/PiEEG/designs)
 - [Buy from the PiEEG shop](https://www.pieeg.com/hardware)
 

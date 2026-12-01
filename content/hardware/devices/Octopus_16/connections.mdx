@@ -1,61 +1,81 @@
 ---
 title: "Pins & Placement"
-description: "The Octopus 16 pogo-pin array, channel positions, reference and ground jumpers, the XIAO pin map, and where to place the sensor on the head."
+description: "Octopus 16 pin map: which pogo pin is which channel, where the reference and ground sit, the jumpers, how the XIAO connects, where to place the sensor on the head, and the board dimensions."
 ---
 
 import { Callout } from 'nextra/components'
 
 # Pins & Placement
 
+## What's on the board
+
+![Octopus 16 board overview: component side with two ADS131M08 and the XIAO sockets, pin side with 18 pogo pins, and the XIAO mounted](/images/hardware/2026/12/octopus16_overview.webp)
+
+| Part | Side | What it does |
+|---|---|---|
+| **18 pogo pins** Ø 4 × 11 mm | Pin side | The electrodes: 16 channels, REF and GND, spring-loaded, gold-plated |
+| **2 × ADS131M08** | Component side | 8-channel, 24-bit converters: U1 for channels 1–8, U5 for channels 9–16 |
+| **XIAO sockets** (2 × 1 × 7) | Component side | Seeed Studio XIAO ESP32-S3 plugs in here; rows 15.24 mm apart |
+| **Stacking connector** STACK_1 | Component side | 6-pin, 1.25 mm: shares reference, ground and sync between stacked boards |
+| **8.192 MHz oscillator** | Component side | One clock for both converters |
+| **Jumpers** | Component side | Choose where the reference and ground come from |
+
 ## The pogo-pin array
 
-The underside of Octopus 16 is a tight cluster of **18 spring-loaded pogo pins**. They are the electrodes.
+![Octopus 16 pin map, pin-side view: channels 1–8 in the lower half, 9–16 in the upper half, REF and GND in the inner ring](/images/hardware/2026/12/octopus16_pinmap.webp)
+
+The underside of Octopus 16 is a tight cluster of **18 spring-loaded pogo pins**. They are the electrodes, so there are no wires to connect.
 
 | Pins | Count | Purpose |
 |---|---|---|
-| **Signal** | 16 | One per channel |
-| **Reference** | 1 | Common reference (`AINREF`) for all 16 channels |
-| **Ground** | 1 | Ground (`GND`) |
+| **Signal 1–8** | 8 | ADS131M08 #1 |
+| **Signal 9–16** | 8 | ADS131M08 #2 |
+| **REF** | 1 | Common reference (`AINREF`) for all 16 channels |
+| **GND** | 1 | Ground |
 
 Because the reference and ground are **inside the same cluster**, you don't need ear clips or any other electrodes. The whole montage sits on one spot of the scalp.
 
-![Octopus 16 pogo-pin side](/images/hardware/2026/10/octopus16_pins.jpg)
-
 | | |
 |---|---|
-| **Pin size** | ⌀ 4 × 11 mm, spring-loaded |
-| **Pitch** | About 5.38 mm, centre to centre, in a hexagonal pattern |
-| **Array size** | About 20 × 20 mm, all pins within about 10.5 mm of the centre |
+| **Pin size** | Ø 4 × 11 mm, spring-loaded |
+| **Pitch** | About 5.38 mm, centre to centre, hexagonal |
+| **Inner ring** (r ≈ 5.5 mm) | REF, GND, channels 3, 6, 11, 14 |
+| **Outer ring** (r ≈ 10.5 mm) | The other 12 channels |
+
+<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center'}}>
+  <img src="/images/hardware/2026/12/octopus16_pin_side.webp" alt="Octopus 16 pin side: 18 gold pogo pins" style={{width: '40%', minWidth: '200px'}} />
+  <img src="/images/hardware/2026/12/octopus16_component_side.webp" alt="Octopus 16 component side: XIAO sockets and two converters" style={{width: '40%', minWidth: '200px'}} />
+</div>
 
 ## Channel positions
 
-Positions of the 16 signal pins relative to the centre of the board, in millimetres, as used by the firmware for on-board spatial processing. Use them if you want to draw a local topographic map.
+Positions of the 16 signal pins relative to the centre of the board, pin-side view, +y toward the stacking connector. The firmware uses them for on-board spatial processing; use them to draw a local topographic map.
 
-| Ch | x (mm) | y (mm) | | Ch | x (mm) | y (mm) |
-|---|---|---|---|---|---|---|
-| 1 | 10.14 | −2.72 | | 9 | −10.14 | 2.72 |
-| 2 | 7.43 | −7.43 | | 10 | −7.43 | 7.43 |
-| 3 | 2.75 | −4.77 | | 11 | −2.75 | 4.76 |
-| 4 | 2.72 | −10.15 | | 12 | −2.72 | 10.14 |
-| 5 | −2.72 | −10.14 | | 13 | 2.72 | 10.15 |
-| 6 | −2.75 | −4.77 | | 14 | 2.75 | 4.77 |
-| 7 | −7.42 | −7.42 | | 15 | 7.43 | 7.42 |
-| 8 | −10.14 | −2.73 | | 16 | 10.14 | 2.71 |
+| Ch | x (mm) | y (mm) | Ring | | Ch | x (mm) | y (mm) | Ring |
+|---|---|---|---|---|---|---|---|---|
+| 1 | +10.14 | −2.72 | outer | | 9 | −10.14 | +2.72 | outer |
+| 2 | +7.43 | −7.43 | outer | | 10 | −7.43 | +7.43 | outer |
+| 3 | +2.75 | −4.77 | inner | | 11 | −2.75 | +4.76 | inner |
+| 4 | +2.72 | −10.15 | outer | | 12 | −2.72 | +10.14 | outer |
+| 5 | −2.72 | −10.14 | outer | | 13 | +2.72 | +10.15 | outer |
+| 6 | −2.75 | −4.77 | inner | | 14 | +2.75 | +4.77 | inner |
+| 7 | −7.42 | −7.42 | outer | | 15 | +7.43 | +7.42 | outer |
+| 8 | −10.14 | −2.73 | outer | | 16 | +10.14 | +2.71 | outer |
 
-Channels 1–8 come from the first ADS131M08 and channels 9–16 from the second.
+REF is at (+5.50, 0.00) and GND at (−5.49, 0.00). Channels 9–16 mirror channels 1–8 through the centre (x, y → −x, −y).
 
-## Reference and ground jumpers
+## Reference, ground and stacking jumpers
 
-Small jumpers on the board choose where the reference and ground come from:
+| Jumper | Factory setting | What it does |
+|---|---|---|
+| `AINREF_POGOPIN_ON` | Fitted | Uses the REF pogo pin in the cluster (single-board use) |
+| `GND_ON` | Fitted | Connects the GND pogo pin |
+| `AINREF_STACK_ON` | Not fitted | Shares the reference through the stacking connector |
+| `XTAL_ON` · `SYNC_ON` | Fitted | Clock and sample synchronisation: leave as supplied |
+| `STACK_1` | 6-pin connector | Links stacked boards for a shared reference, ground and sync |
 
-| Jumper | What it does |
-|---|---|
-| `AINREF_POGOPIN_ON` | Uses the reference pogo pin in the cluster (normal single-board use) |
-| `GND_ON` | Connects the ground pogo pin |
-| `AINREF_STACK_ON`, `STACK_1`, `STACK_2` | Share reference and ground between stacked boards |
-
-<Callout type="info">
-  Boards ship set up for single-board use. Only change the jumpers if you are stacking boards or experimenting with the reference.
+<Callout type="warning">
+  Fit `AINREF_STACK_ON` only when a stacking cable actually connects two boards. A loose cable on the reference line acts as an antenna and adds noise.
 </Callout>
 
 ## XIAO pin map
@@ -69,16 +89,18 @@ The XIAO ESP32-S3 sits on top and talks to both converters over one SPI bus.
 | D2 | RESET, shared by both ADCs |
 | D3 | Chip select, ADC 2 (channels 9–16) |
 | D6 | CLKOUT |
-| D8 | SPI SCLK |
-| D9 | SPI MISO |
-| D10 | SPI MOSI |
-| 5V, GND, 3V3 | Power. **Must line up** with the same labels on the Octopus 16. |
+| D8 · D9 · D10 | SPI SCLK · MISO · MOSI |
+| 5V, GND, 3V3 | Power. **Must line up** with the same labels on the Octopus 16 |
 
-![XIAO mounted the right way round on Octopus 16](/images/hardware/2026/10/octopus16_xiao_mounted.jpg)
+![XIAO ESP32-S3 mounted the right way round on Octopus 16, antenna clipped on](/images/hardware/2026/12/octopus16_xiao_mounted.webp)
+
+<Callout type="error">
+  **Orientation.** A XIAO mounted 180° the wrong way still flashes and appears on Bluetooth, but sends no EEG (LED fast double-blink). Match the 5V / GND / 3V3 labels.
+</Callout>
 
 ## Where to place it
 
-Pick the spot that matches what you want to see.
+![Octopus 16 placement on the 10-20 system: Pz by default, Oz for alpha and vision, Cz for motor activity, Fpz for a blink demo](/images/hardware/2026/12/octopus16_placement.webp)
 
 | Spot | 10-20 position | Good for |
 |---|---|---|
@@ -94,7 +116,7 @@ Pick the spot that matches what you want to see.
 3. Hold it with an elastic strap or headband. The power bank can sit under the strap at the back.
 4. Sit still for the first recording. Movement shifts the pins.
 
-You are free to find your own way to mount it. In this example, the board sits over the visual cortex between the Octopus and a strap holding the power bank:
+You are free to find your own way to mount it. In this example, the board sits over the visual cortex, held by a strap with the power bank:
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap'}}>
   <img src="/images/hardware/2026/10/octopus16_wear_back.jpg" alt="Octopus 16 over the back of the head" style={{width: '48%', minWidth: '220px', borderRadius: '8px'}} />
@@ -104,3 +126,29 @@ You are free to find your own way to mount it. In this example, the board sits o
 <Callout type="info">
   Good contact on **all 18 pins** is the single biggest factor in signal quality. If some channels are noisy, press the board more evenly or part the hair again.
 </Callout>
+
+## Dimensions
+
+| Dimension | Value |
+|---|---|
+| Board | Round, Ø 26.00 mm, 1.6 mm, 4 layers |
+| Pin cluster | ≈ 24.3 mm over the pins, 20.30 mm between outer pin centres |
+| XIAO sockets | Rows at x = ±7.62 mm, pins y = −7.62 … +7.62 mm, 2.54 mm pitch |
+| Stacking connector | 6-pin, 1.25 mm pitch, at (0.00, +8.86) mm |
+| Mounting | No holes: the board is held by the XIAO and a holder or strap. A holder needs a clear Ø 27 mm opening for the pin cluster |
+| Holders | 3D-printable holders on [Thingiverse (thing 7386761)](https://www.thingiverse.com/thing:7386761) · [Octopus 16 enclosure drawing](https://pieeg.com/docs/octopus-16-enclosure/OC16ENC-MD-002_Octopus-16_Enclosure_Mechanical_Dimensional_Drawing.pdf) |
+
+## 3D model
+
+<Model3D src="/models/octopus16.html" title="Octopus 16 interactive 3D model" caption="Drag to rotate · Pins shows the electrode side · XIAO adds the controller" />
+
+## Documents (PDF)
+
+| Document | Doc. no. | Pages | Size |
+|---|---|---|---|
+| [Octopus 16 Product Datasheet](https://pieeg.com/docs/octopus-16/OC16-DS-001_Octopus-16_Product_Datasheet.pdf) | OC16-DS-001 | 3 | 374 kB |
+| [Octopus 16 Mechanical & Dimensional Drawing](https://pieeg.com/docs/octopus-16/OC16-MD-002_Octopus-16_Mechanical_Dimensional_Drawing.pdf) | OC16-MD-002 | 2 | 294 kB |
+| [Octopus 16 PCB & Manufacturing Specification](https://pieeg.com/docs/octopus-16/OC16-PCB-003_Octopus-16_PCB_Manufacturing_Specification.pdf) | OC16-PCB-003 | 2 | 159 kB |
+| [Octopus 16 Electrode Array & Pinout Guide](https://pieeg.com/docs/octopus-16/OC16-PIN-004_Octopus-16_Electrode_Array_Pinout_Guide.pdf) | OC16-PIN-004 | 3 | 369 kB |
+| [Octopus 16 Quick Start & Safety Guide](https://pieeg.com/docs/octopus-16/OC16-QSG-005_Octopus-16_Quick_Start_Safety_Guide.pdf) | OC16-QSG-005 | 3 | 183 kB |
+| [Octopus 16 Bluetooth Interface & Software Guide](https://pieeg.com/docs/octopus-16/OC16-SW-006_Octopus-16_Bluetooth_Interface_Software_Guide.pdf) | OC16-SW-006 | 3 | 199 kB |

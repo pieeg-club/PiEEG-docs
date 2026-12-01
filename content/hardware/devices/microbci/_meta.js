@@ -2,7 +2,7 @@ export default {
   "index": "MicroBCI Intro",
   "required-equipment": "What's in the Box",
   "setup": "How to Start",
-  "connections": "Electrodes & Mounting",
+  "connections": "Connection & Pinout",
   "software": "Software",
   "examples": "Signals & Datasets",
   "firmware": "Firmware",
