@@ -1,36 +1,66 @@
 ---
-title: "Electrodes & Pinout"
-description: "How to connect 16 electrodes to PiEEG-16, a suggested 16-channel montage, and the Raspberry Pi GPIO pins the shield uses."
+title: "Connection & Pinout"
+description: "PiEEG-16 connectors and pinout: electrode headers J2 (channels 1–8, Ref, Bias) and J3 (channels 9–16), a suggested 16-channel montage, the Raspberry Pi GPIO pins, LEDs and mounting dimensions."
 ---
 
 import { Callout } from 'nextra/components'
 
-# Electrodes & Pinout
+# Connection & Pinout
+
+## What's on the board
+
+![PiEEG-16 board overview: electrode headers J2 and J3, GPIO 40 socket, two ADS1299, regulators, LEDs](/images/hardware/2026/12/pieeg16_overview.webp)
+
+| Label | Part | What it does |
+|---|---|---|
+| **J2** "1-8" | 1 × 10 pin header, 2.54 mm, left edge | Ref, Biasout and channels E1–E8 (ADS1299 #1). Square pad = pin 1 = E1 |
+| **J3** "9-16" | 1 × 8 pin header, 2.54 mm, right edge | Channels E9–E16 (ADS1299 #2) |
+| **J1** | 2 × 20 stacking socket, 2.54 mm (underside) | Plugs onto the Raspberry Pi 40-pin header: SPI, two chip selects, two data-ready lines, 5 V, 3.3 V, GND |
+| **ADS1299 #1** | TI ADS1299 | Channels 1–8, 24-bit, 250 SPS |
+| **ADS1299 #2** | TI ADS1299 | Channels 9–16, 24-bit, 250 SPS |
+| **Regulators** | LT3042 × 2, LT3094 | Ultra-low-noise ±2.5 V analog supplies |
+| **D1** "Power" | LED, top left | On when the shield gets 5 V from the Pi |
+| **D2, D3** | Live LEDs | Status of each ADS1299 |
 
 ## Electrode connections
 
-PiEEG-16 has two groups of 8 channels, one for each ADS1299 chip, plus a shared reference and bias.
+![PiEEG-16 electrode connections: Ref, Bias and E1–E8 on J2 at the left, E9–E16 on J3 at the right](/images/hardware/2026/12/pieeg16_electrodes.webp)
 
-| Input | Count | Electrode | Purpose |
-|---|---|---|---|
-| **Channels 1–8** | 8 | Dry or wet Ag/AgCl, in the cap | Read by ADS1299 #1 |
-| **Channels 9–16** | 8 | Dry or wet Ag/AgCl, in the cap | Read by ADS1299 #2 |
-| **Reference** | 1 | Ear clip on one earlobe | The common 0 µV point that all 16 channels are measured against |
-| **Bias** | 1 | Ear clip on the other earlobe | Actively drives the body to cancel common-mode noise such as 50/60 Hz mains hum |
+Every electrode goes to **its own pin**. Channels 1–8 and 9–16 are read by two separate ADS1299 chips, and both use the **same** reference and bias.
 
-![Channels 1–8 and 9–16, reference and bias wiring from the cap to the PiEEG-16](/images/hardware/2026/10/pieeg16_connection.png)
+| Input | Count | Header | Electrode | Purpose |
+|---|---|---|---|---|
+| **E1–E8** | 8 | J2 (left) | Dry or wet Ag/AgCl, in the cap | Read by ADS1299 #1 |
+| **E9–E16** | 8 | J3 (right) | Dry or wet Ag/AgCl, in the cap | Read by ADS1299 #2 |
+| **Ref** | 1 | J2, top pin | Ear clip on one earlobe | The common 0 µV point for all 16 channels |
+| **Bias** | 1 | J2, second pin | Ear clip on the other earlobe | Drives the body to cancel common-mode noise such as 50/60 Hz hum |
 
-The electrode headers are standard **2.54 mm** pin headers, so most EEG cables with 2.54 mm (0.1") female connectors fit. Check the pitch before using a third-party cap. See [Cap](/hardware/accessories/cap).
+### Headers pin by pin
 
-![2.54 mm electrode header used on PiEEG devices](/images/hardware/2025/05/app-1-2.png)
+| J2 (left) silkscreen | Connect | Site | | J3 (right) silkscreen | Connect | Site |
+|---|---|---|---|---|---|---|
+| **Ref** (top) | Ref ear clip | A1 | | **E16** (top) | Channel 16 | P4 |
+| **Biasout** | Bias ear clip | A2 | | **E15** | Channel 15 | P3 |
+| **E8** | Channel 8 | O2 | | **E14** | Channel 14 | T8 |
+| **E7** | Channel 7 | O1 | | **E13** | Channel 13 | T7 |
+| **E6** | Channel 6 | P8 | | **E12** | Channel 12 | F4 |
+| **E5** | Channel 5 | P7 | | **E11** | Channel 11 | F3 |
+| **E4** | Channel 4 | C4 | | **E10** | Channel 10 | F8 |
+| **E3** | Channel 3 | C3 | | **E9** (bottom) | Channel 9 | F7 |
+| **E2** | Channel 2 | Fp2 | | | | |
+| **E1** (bottom, square pad) | Channel 1 | Fp1 | | | | |
+
+Both headers are standard **2.54 mm (0.1")** pitch, so most EEG cables with 2.54 mm female connectors fit. See [Cap](/hardware/accessories/cap).
 
 <Callout type="info">
-  The **reference and bias clips matter most**. A loose ear clip makes all 16 channels noisy at once. Clean the earlobes and make sure both clips sit firmly before you look at anything else.
+  The **reference and bias clips matter most**. A loose ear clip makes all 16 channels noisy at once. If only channels 1–8 or only 9–16 look wrong, check that group's electrodes first.
 </Callout>
 
 ## Suggested montage
 
-Place the electrodes on the 10-20 system. This layout covers the whole head. Channels 1–8 are the same as the [PiEEG-8](/hardware/devices/pieeg-8/connections#default-montage) default, so recordings from both boards can be compared.
+![PiEEG-16 suggested 10-20 montage: channels 1–8 at Fp1 Fp2 C3 C4 P7 P8 O1 O2, channels 9–16 at F7 F8 F3 F4 T7 T8 P3 P4](/images/hardware/2026/12/pieeg16_montage.webp)
+
+This layout covers the whole head. Channels 1–8 are the same as the [PiEEG-8](/hardware/devices/pieeg-8/connections#default-montage) default, so recordings from both boards can be compared.
 
 | Channel | Position | Area | | Channel | Position | Area |
 |---|---|---|---|---|---|---|
@@ -43,9 +73,7 @@ Place the electrodes on the 10-20 system. This layout covers the whole head. Cha
 | 7 | **O1** | Back left | | 15 | **P3** | Back left, top |
 | 8 | **O2** | Back right | | 16 | **P4** | Back right, top |
 
-![International 10-20 electrode positions](/images/hardware/2024/08/New-Bitmap-Image-264x300.jpg)
-
-You can use any other positions. Just keep a note of which channel went where, because the software only knows channel numbers.
+You can use any other positions. Keep a note of which channel went where, because the software only knows channel numbers.
 
 ## Fitting the cap
 
@@ -53,7 +81,7 @@ You can use any other positions. Just keep a note of which channel went where, b
 2. Find **Cz** (halfway between nose and the back of the head, halfway between the ears) and align the cap with it.
 3. **Dry electrodes:** part the hair under each electrode so it touches the scalp.
 4. **Wet electrodes:** inject a small amount of conductive gel under each electrode and work it through the hair with the blunt syringe tip.
-5. Attach the ear clips to clean earlobes.
+5. Attach the ear clips to clean earlobes: **Ref** on one, **Bias** on the other.
 6. Ask the person to sit still and relax the face and jaw.
 
 <Callout type="info">
@@ -62,26 +90,57 @@ You can use any other positions. Just keep a note of which channel went where, b
 
 ## Raspberry Pi pinout
 
+![PiEEG-16 Raspberry Pi pins: MOSI 19, MISO 21, SCLK 23, CE0 24, CS 2 on 35, DRDY 1 on 37, DRDY 2 on 33](/images/hardware/2026/12/pieeg16_gpio.webp)
+
 Both ADS1299 chips share the **SPI0** bus. Each chip has its own chip-select line and its own *data ready* (DRDY) line.
 
 | Header pin | Raspberry Pi GPIO | Signal | Chip |
-|---|---|---|---|
+|:---:|---|---|---|
 | **19** | GPIO 10 | SPI0 MOSI | Both |
 | **21** | GPIO 9 | SPI0 MISO (DOUT) | Both |
 | **23** | GPIO 11 | SPI0 SCLK | Both |
 | **24** | GPIO 8 | SPI0 CE0 (chip select) | ADS1299 #1 (channels 1–8) |
 | **35** | GPIO 19 | Chip select, driven by software | ADS1299 #2 (channels 9–16) |
-| **37** | GPIO 26 | DRDY 1 (data ready) | ADS1299 #1 |
-| **33** | GPIO 13 | DRDY 2 (data ready) | ADS1299 #2 |
-
-The shield also takes its power and ground from the header.
-
-![PiEEG-16 SPI, chip-select and DRDY pins on the 40-pin header](/images/hardware/2026/10/pieeg16_pinout.png)
+| **37** | GPIO 26 | DRDY 1 (data ready, active low) | ADS1299 #1 |
+| **33** | GPIO 13 | DRDY 2 (data ready, active low) | ADS1299 #2 |
+| 2, 4 / 1, 17 / GND | — | 5 V / 3.3 V / ground | Pi → shield |
 
 <Callout type="info">
   Each DRDY line goes low when its chip has a new sample (250 times per second). Software waits for DRDY 1 and reads chip 1, then waits for DRDY 2, pulls GPIO 19 low and reads chip 2. Details in [Specification](/hardware/devices/pieeg-16/specification#reading-a-sample).
 </Callout>
 
-## Manuals
+<Callout type="warning">
+  Never fit or remove the shield while the Pi is powered. Press it on evenly so every pin is fully seated, with pin 1 of the socket on pin 1 of the Pi header.
+</Callout>
 
-- [Quick-start manual (PDF)](https://github.com/pieeg-club/PiEEG-16/blob/main/PiEEG_quick_start.pdf)
+## Mounting and dimensions
+
+| Dimension | Value |
+|---|---|
+| Board | 65 × 56.5 mm (Raspberry Pi HAT footprint), 1.6 mm FR-4 (PiEEG-16 V1.1) |
+| Mounting holes | 4 × Ø 2.75 mm for M2.5 stand-offs, 58 × 49 mm pattern: A (3.5, 3.5) · B (61.5, 3.5) · C (3.5, 52.5) · D (61.5, 52.5) mm from the lower-left corner |
+| 40-pin header | 2 × 20, 2.54 mm stacking socket, top edge, HAT standard position |
+| Electrode headers | J2 left edge, vertical, 1 × 10 · J3 right edge, vertical, 1 × 8 · both 2.54 mm |
+| Stacking height | The socket lifts the shield over the Pi's USB and Ethernet ports. The [printed case](https://pieeg.com/docs/pieeg-16/PE16-ENC-007_PiEEG-16_3D_Printed_Enclosure_Guide.pdf) adds 6 mm for the shield |
+
+Exact connector coordinates are part of the production data, available to partners on request (PE16-MD-002).
+
+<img src="/images/hardware/2026/12/pieeg16_board_top.webp" alt="PiEEG-16 board, top view" style={{width: "80%", minWidth: 240, display: "block", margin: "1.5rem auto"}} />
+
+## 3D model
+
+<Model3D src="/models/pieeg16.html" title="PiEEG-16 interactive 3D model" />
+
+## Documents (PDF)
+
+| Document | Doc. no. | Pages | Size |
+|---|---|---|---|
+| [PiEEG-16 Product Datasheet](https://pieeg.com/docs/pieeg-16/PE16-DS-001_PiEEG-16_Product_Datasheet.pdf) | PE16-DS-001 | 3 | 286 kB |
+| [PiEEG-16 Mechanical & Dimensional Drawing](https://pieeg.com/docs/pieeg-16/PE16-MD-002_PiEEG-16_Mechanical_Dimensional_Drawing.pdf) | PE16-MD-002 | 2 | 247 kB |
+| [PiEEG-16 PCB & Manufacturing Specification](https://pieeg.com/docs/pieeg-16/PE16-PCB-003_PiEEG-16_PCB_Manufacturing_Specification.pdf) | PE16-PCB-003 | 2 | 189 kB |
+| [PiEEG-16 Connector Pinout & Electrode Guide](https://pieeg.com/docs/pieeg-16/PE16-PIN-004_PiEEG-16_Connector_Pinout_Electrode_Guide.pdf) | PE16-PIN-004 | 3 | 336 kB |
+| [PiEEG-16 Quick Start & Safety Guide](https://pieeg.com/docs/pieeg-16/PE16-QSG-005_PiEEG-16_Quick_Start_Safety_Guide.pdf) | PE16-QSG-005 | 3 | 199 kB |
+| [PiEEG-16 Data Interface & Software Guide](https://pieeg.com/docs/pieeg-16/PE16-SW-006_PiEEG-16_Data_Interface_Software_Guide.pdf) | PE16-SW-006 | 3 | 1.8 MB |
+| [PiEEG-16 3D-Printed Enclosure Guide](https://pieeg.com/docs/pieeg-16/PE16-ENC-007_PiEEG-16_3D_Printed_Enclosure_Guide.pdf) | PE16-ENC-007 | 2 | 933 kB |
+
+Older manual: [PiEEG-16 quick start (PDF)](https://github.com/pieeg-club/PiEEG-16/blob/main/PiEEG_quick_start.pdf)

@@ -11,7 +11,7 @@ import { Cards, Callout } from 'nextra/components'
 
 IronBCI-32 is a low-cost, open-source 32-channel, 24-bit biosignal acquisition board. Four 8-channel **AD7771** converters measure EEG, EMG, ECG and EOG across the whole head, and an **STM32H7** microcontroller streams all 32 channels to your laptop over USB. It works out of the box with **BrainFlow**, **PiEEG Server** and **PiEEG Cloud**.
 
-![IronBCI-32 board](/images/hardware/2026/10/ironbci32_board.jpg)
+<img src="/images/hardware/2026/12/ironbci32_board_3d.webp" alt="IronBCI-32 board" style={{width: "80%", minWidth: 240, display: "block", margin: "1.5rem auto"}} />
 
 <Callout type="warning">
   IronBCI-32 is **not a medical device**. Power it **from a 5 V battery only**, and run the laptop on battery too, unplugged from the wall. Read [Safety](/hardware/devices/ironbci-32/safety) before the first recording.
@@ -49,6 +49,12 @@ Two USB ports: one for power from a battery, one for data to a laptop.
 
 ![Power and data USB ports on IronBCI-32](/images/hardware/2026/10/ironbci32_power_data.jpg)
 
+## The board
+
+<Model3D src="/models/ironbci32.html" title="IronBCI-32 interactive 3D model" />
+
+Every header, row and pin is described in [Connection & Pinout](/hardware/devices/ironbci-32/connections).
+
 ## Which board?
 
 | | PiEEG-16 | IronBCI-8 | IronBCI-32 |
@@ -76,7 +82,7 @@ See real recordings in [Signals & Datasets](/hardware/devices/ironbci-32/example
 <Cards>
   <Cards.Card title="What's in the Box" href="/hardware/devices/ironbci-32/required-equipment" />
   <Cards.Card title="How to Start" href="/hardware/devices/ironbci-32/setup" />
-  <Cards.Card title="Electrodes & Pinout" href="/hardware/devices/ironbci-32/connections" />
+  <Cards.Card title="Connection & Pinout" href="/hardware/devices/ironbci-32/connections" />
   <Cards.Card title="Software" href="/hardware/devices/ironbci-32/software" />
 </Cards>
 
@@ -86,6 +92,7 @@ See real recordings in [Signals & Datasets](/hardware/devices/ironbci-32/example
 - [PiEEG Server](/software/getting-started/quick-start#ironbci-32-usb-serial): `pip install "pieeg-server[ironbci32]"`
 - [PiEEG Cloud](/cloud): stream IronBCI-32 in Chrome or Edge over Web Serial
 - [GitHub: ironbci-32](https://github.com/pieeg-club/ironbci-32): SDK, firmware, schematic, Gerber files, dataset
+- [Datasheets and drawings (PDF)](/hardware/devices/ironbci-32/connections#documents-pdf)
 - [3D-printable boxes](https://www.thingiverse.com/PiEEG/designs) on Thingiverse
 - [Video demo](https://youtu.be/HehUNOKghSM)
 - [Buy on Elecrow](https://www.elecrow.com/ironbci-32.html)

@@ -1,33 +1,65 @@
 ---
-title: "Electrodes & Pinout"
-description: "How to connect electrodes to JNEEG, a suggested 8-channel montage, and the Jetson Nano header pins the shield uses."
+title: "Connection & Pinout"
+description: "JNEEG connectors and pinout: the electrode header J3, reference and bias, the default 10-20 montage, the Jetson Nano header pins, LEDs, test points and mounting dimensions."
 ---
 
 import { Callout } from 'nextra/components'
 
-# Electrodes & Pinout
+# Connection & Pinout
+
+## What's on the board
+
+![JNEEG V2.0 mounted on a Jetson Nano: the cut-out leaves the heatsink and fan free](/images/hardware/2026/12/jneeg_board.webp)
+
+| Label | Part | What it does |
+|---|---|---|
+| **J3** "1-8 Elec" | 1 × 10 pin header, 2.54 mm, on the lower tab | Electrode inputs: E1–E8, Biasout, Ref. Square pad = pin 1 = E1 |
+| **J2** | 2 × 20 elevated socket, 2.54 mm (underside) | Plugs onto the Jetson Nano 40-pin header: SPI, data ready, 5 V, 3.3 V, GND. Pin 1 at the right end, odd pins on the outer row |
+| **ADS1299** | TI ADS1299 | 8-channel, 24-bit EEG converter, 250 samples per second |
+| **Regulators** | Ultra-low-noise | ±2.5 V analog supplies |
+| **D1** "power" | LED | On when the shield is powered |
+| **D2** "connection" | LED | ADS1299 connected and running |
+| **J1** | 4-pin test socket | −2.5 V · +2.5 V · 3.2 V · GND supply check |
+| **Cut-out** | 42.2 × 83.2 mm | Leaves the Jetson Nano heatsink, fan and module uncovered |
 
 ## Electrode connections
 
-JNEEG has three kinds of electrode inputs.
+![JNEEG electrode connections: Ref and Bias on pins 10 and 9 of J3, E1–E8 on pins 8 to 1](/images/hardware/2026/12/jneeg_electrodes.webp)
+
+Every electrode goes to **its own pin**:
 
 | Input | Count | Electrode | Purpose |
 |---|---|---|---|
-| **Channels 1–8** | 8 | Dry or wet Ag/AgCl, in the cap | Each channel measures the voltage between its electrode and the reference |
-| **Reference** | 1 | Ear clip on one earlobe | The common 0 µV point that all 8 channels are measured against |
+| **E1–E8** | 8 | Dry or wet Ag/AgCl, in the cap | Each channel measures the voltage between its electrode and the reference |
+| **Ref** | 1 | Ear clip on one earlobe | The common 0 µV point that all 8 channels are measured against |
 | **Bias** | 1 | Ear clip on the other earlobe | Actively drives the body to cancel common-mode noise such as 50/60 Hz mains hum |
 
-![JNEEG: electrodes, reference and bias on the 2.54 mm header; ADS1299, regulators, status LED and 40-pin header](/images/hardware/2026/10/jneeg_pinout.png)
+### Header J3 pin by pin
 
-The electrode header is a standard **2.54 mm** pin header (marked **1-8 Elec**), so most EEG cables with 2.54 mm female connectors fit. See [Cap](/hardware/accessories/cap).
+| Pin | Silkscreen | Connect | 10-20 site (default) |
+|:---:|---|---|---|
+| 1 (square pad) | **E1** | Channel 1 | Fp1 |
+| 2 | **E2** | Channel 2 | Fp2 |
+| 3 | **E3** | Channel 3 | C3 |
+| 4 | **E4** | Channel 4 | C4 |
+| 5 | **E5** | Channel 5 | P7 |
+| 6 | **E6** | Channel 6 | P8 |
+| 7 | **E7** | Channel 7 | O1 |
+| 8 | **E8** | Channel 8 | O2 |
+| 9 | **Biasout** | Bias ear clip | Right earlobe (A2) |
+| 10 | **Ref** | Reference ear clip | Left earlobe (A1) |
+
+Seen from the top with the board on the Nano, E1 is at the left end of the header. Most EEG cables with 2.54 mm (0.1") female connectors fit. See [Cap](/hardware/accessories/cap).
 
 <Callout type="info">
-  The **reference and bias clips matter most**. A loose ear clip makes every channel noisy at once. Clean the earlobes and make sure both clips sit firmly.
+  The **reference and bias clips matter most**. A loose ear clip makes every channel noisy at once. Clean the earlobes, make sure both clips sit firmly, and keep electrode leads away from the Jetson fan and heatsink.
 </Callout>
 
-## Suggested montage
+## Default montage
 
-Place the electrodes on the 10-20 system. This layout is the same as the PiEEG-8 default, so recordings can be compared:
+![JNEEG default 10-20 montage: Fp1, Fp2, C3, C4, P7, P8, O1, O2, reference and bias on the earlobes](/images/hardware/2026/12/jneeg_montage.webp)
+
+The same layout as the PiEEG-8 default, so recordings can be compared:
 
 | Channel | Position | Area | Good for |
 |---|---|---|---|
@@ -40,24 +72,66 @@ Place the electrodes on the 10-20 system. This layout is the same as the PiEEG-8
 | 7 | **O1** | Back left | Alpha rhythm, vision |
 | 8 | **O2** | Back right | Alpha rhythm, vision |
 
-![International 10-20 electrode positions](/images/hardware/2024/08/New-Bitmap-Image-264x300.jpg)
-
 You can use any other positions. Keep a note of which channel went where.
 
 ## Jetson Nano pinout
 
-The shield talks to the Jetson Nano over **SPI** (`spi1` in `jetson-io`, which appears as `/dev/spidev0.0`). It uses these pins on the 40-pin header:
+![JNEEG Jetson Nano pins: DRDY on 7, MOSI 19, MISO 21, SCK 23, CS0 24](/images/hardware/2026/12/jneeg_gpio.webp)
 
-| Header pin | Signal | Direction |
-|---|---|---|
-| **19** | SPI MOSI | Jetson → ADS1299 |
-| **21** | SPI MISO | ADS1299 → Jetson |
-| **23** | SPI SCK | Jetson → ADS1299 |
-| **24** | SPI CS0 (chip select) | Jetson → ADS1299 |
-| **7** | DRDY (data ready) | ADS1299 → Jetson |
+The shield talks to the Jetson Nano over **SPI** (`spi1` in `jetson-io`, which appears as `/dev/spidev0.0`):
 
-The shield also takes its power and ground from the header.
+| Header pin | Signal | Linux | Direction |
+|:---:|---|---|---|
+| **19** | SPI MOSI | spidev0.0 | Jetson → ADS1299 |
+| **21** | SPI MISO (DOUT) | spidev0.0 | ADS1299 → Jetson |
+| **23** | SPI SCK | spidev0.0 | Jetson → ADS1299 |
+| **24** | SPI CS0 (chip select) | spidev0.0 | Jetson → ADS1299 |
+| **7** | DRDY (data ready, active low) | gpiochip0 line 216 · Jetson.GPIO board pin 7 | ADS1299 → Jetson |
+
+The shield also takes 5 V, 3.3 V and GND from the header. All other pins stay free.
 
 <Callout type="info">
   **DRDY** goes low each time a new sample is ready (250 times per second). The Python scripts read it as **board pin 7** with `Jetson.GPIO`. PiEEG Server reads it as line **216** on `/dev/gpiochip0`.
 </Callout>
+
+<Callout type="warning">
+  Fit or remove the shield only with the Jetson shut down and unplugged. Pin 1 of the socket must sit on pin 1 of the Jetson header; press down evenly.
+</Callout>
+
+## LEDs and test points
+
+| LED / pin | Meaning or expected value | Use |
+|---|---|---|
+| **D1** "power" | On: shield powered | First check after power-on |
+| **D2** "connection" | On: ADS1299 connected and running | Software is talking to the chip |
+| **J1** −2.5V | ≈ −2.5 V | Supply check |
+| **J1** 2.5V | ≈ +2.5 V | Supply check |
+| **J1** 3.2V | ≈ 3.2 V | Supply check |
+| **J1** gnd | 0 V | Meter reference |
+
+Measure J1 with a multimeter only, with no electrodes on anyone. Do not draw current from the test points.
+
+## Mounting and dimensions
+
+| Dimension | Value |
+|---|---|
+| Board | L-shaped, 79.0 × 100.0 mm bounding box, 1.6 mm FR-4 (JNEEG V2.0) |
+| Cut-out | 42.2 × 83.2 mm, leaves the Jetson Nano heatsink, fan and module free |
+| Mounting holes | 3 × Ø 2.70 mm (M2.5): A (61.99, 4.06) · B (4.18, 89.94) · C (61.98, 89.91) mm from the lower-left corner |
+| 40-pin socket J2 | 2 × 20 elevated socket, pins X 8.90–57.16 mm, Y 88.61 / 91.15 mm; pin 1 at X 57.16, Y 91.15 |
+| Electrode header J3 | Y 15.87 mm; X 48.30 (E1) … 70.97 mm (Ref) |
+| Test header J1 | Y 60.58 mm; X 57.34 … 64.98 mm |
+| Stacking height | The elevated socket lifts the shield over the Jetson Nano carrier board. Check fan and cable clearance for your own case |
+
+![JNEEG on the Jetson Nano](/images/hardware/2026/12/jneeg_on_nano.webp)
+
+## Documents (PDF)
+
+| Document | Doc. no. | Pages | Size |
+|---|---|---|---|
+| [JNEEG Product Datasheet](https://pieeg.com/docs/jneeg/JN-DS-001_JNEEG_Product_Datasheet.pdf) | JN-DS-001 | 3 | 460 kB |
+| [JNEEG Mechanical & Dimensional Drawing](https://pieeg.com/docs/jneeg/JN-MD-002_JNEEG_Mechanical_Dimensional_Drawing.pdf) | JN-MD-002 | 2 | 341 kB |
+| [JNEEG PCB & Manufacturing Specification](https://pieeg.com/docs/jneeg/JN-PCB-003_JNEEG_PCB_Manufacturing_Specification.pdf) | JN-PCB-003 | 2 | 162 kB |
+| [JNEEG Connector Pinout & Electrode Guide](https://pieeg.com/docs/jneeg/JN-PIN-004_JNEEG_Connector_Pinout_Electrode_Guide.pdf) | JN-PIN-004 | 2 | 337 kB |
+| [JNEEG Quick Start & Safety Guide](https://pieeg.com/docs/jneeg/JN-QSG-005_JNEEG_Quick_Start_Safety_Guide.pdf) | JN-QSG-005 | 3 | 203 kB |
+| [JNEEG Data Interface & Software Guide](https://pieeg.com/docs/jneeg/JN-SW-006_JNEEG_Data_Interface_Software_Guide.pdf) | JN-SW-006 | 3 | 367 kB |

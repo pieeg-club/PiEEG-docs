@@ -2,7 +2,7 @@ export default {
   "index": "JNEEG Intro",
   "required-equipment": "What's in the Box",
   "setup": "How to Start",
-  "connections": "Electrodes & Pinout",
+  "connections": "Connection & Pinout",
   "software": "Software",
   "examples": "Signals & Datasets",
   "specification": "Specification",

@@ -19,7 +19,7 @@ You need the IronBCI-8, a 200 mAh LiPo battery with a 2.0 mm JST connector, 8 el
 
 The battery connector is on the **underside** of the board stack. Check the polarity, then plug the battery in.
 
-![Battery connected to the bottom of IronBCI-8](/images/hardware/2026/10/ironbci8_battery.jpg)
+![LiPo battery plugs into the underside of the IronBCI-8 stack](/images/hardware/2026/12/ironbci8_battery.webp)
 
 <Callout type="error">
   Some JST batteries have reversed polarity. Match the battery's black wire to **GND** on the board. A reversed battery **will damage the device**.
@@ -34,7 +34,7 @@ The battery connector is on the **underside** of the board stack. Check the pola
 3. **LED 1** lights while charging. **LED 2** lights when the battery is full.
 4. Unplug the USB cable before you go on.
 
-![Charging LEDs: LED 1 charging, LED 2 charged](/images/hardware/2026/10/ironbci8_charge_leds.jpg)
+![Power board: LED 1 Charge, LED 2 Charged, Micro-USB at the bottom edge](/images/hardware/2026/12/ironbci8_power_board_callouts.webp)
 
 <Callout type="warning">
   Never wear IronBCI-8 or record from a person while it is charging.
@@ -48,15 +48,15 @@ The battery connector is on the **underside** of the board stack. Check the pola
 | **Reference** | Ear-clip electrode | One earlobe |
 | **Bias** | Ear-clip electrode | The other earlobe |
 
-![Electrode, reference and bias connections](/images/hardware/2026/10/ironbci8_connection.png)
+![IronBCI-8 electrode connections: Ref and Bias on the two top pins of J3.3, E1–E8 below](/images/hardware/2026/12/ironbci8_electrodes.webp)
 
-Full details and a suggested montage: [Electrodes & Battery](/hardware/devices/ironbci/connections).
+Full details and a suggested montage: [Connection & Pinout](/hardware/devices/ironbci/connections).
 
 ### Switch on
 
 Unplug the USB cable and set **both switches ON**. IronBCI-8 starts advertising over Bluetooth Low Energy and is ready to connect.
 
-![Switch 1 turns on the battery, Switch 2 starts the data flow](/images/hardware/2026/10/ironbci8_switches.jpg)
+Switch 1 is on the top edge of the power board, Switch 2 on the right edge: see [Switches and LEDs](/hardware/devices/ironbci/connections#switches-and-leds).
 
 | Mode | Switch 1 | Switch 2 |
 |---|---|---|

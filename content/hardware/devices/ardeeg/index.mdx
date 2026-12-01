@@ -11,7 +11,7 @@ import { Cards, Callout } from 'nextra/components'
 
 ardEEG is an open-source shield that plugs onto an **Arduino UNO R4 WiFi** and turns it into an 8-channel biosignal recorder. A Texas Instruments **ADS1299** measures EEG, EMG and ECG, and the Arduino sends the data over **Wi-Fi** to a Python script on your computer. It's the lowest-cost way into the PiEEG family, and a great fit for students, makers and teachers.
 
-![ardEEG shield](/images/hardware/2026/10/ardeeg_shield.jpg)
+![ardEEG shield on an Arduino UNO R4 WiFi](/images/hardware/2026/12/ardeeg_board.webp)
 
 <Callout type="warning">
   ardEEG is **not a medical device**. Run it **from a small 5 V battery only**, never from a computer's USB port or a wall charger while electrodes are on a person. Read [Safety](/hardware/devices/ardeeg/safety) first.
@@ -73,26 +73,24 @@ See real recordings in [Signals & Datasets](/hardware/devices/ardeeg/examples).
 
 Read signals from the brain, process them, and control something: a robotic arm, a computer, an exoskeleton, a drone or a toy car.
 
-![ardEEG applications](/images/hardware/2026/10/ardeeg_applications.jpg)
 
 ## Get started
 
 <Cards>
   <Cards.Card title="What's in the Box" href="/hardware/devices/ardeeg/required-equipment" />
   <Cards.Card title="How to Start" href="/hardware/devices/ardeeg/setup" />
-  <Cards.Card title="Electrodes & Pinout" href="/hardware/devices/ardeeg/connections" />
+  <Cards.Card title="Connection & Pinout" href="/hardware/devices/ardeeg/connections" />
   <Cards.Card title="Software" href="/hardware/devices/ardeeg/software" />
 </Cards>
 
 ## Video
-
-[![How to measure EEG with ardEEG](/images/hardware/2026/10/ardeeg_video.jpg)](https://youtu.be/s_5mDDUFp6E)
 
 [How to measure EEG with ardEEG](https://youtu.be/s_5mDDUFp6E)
 
 ## Related
 
 - [GitHub: ardEEG](https://github.com/Ildaron/ardEEG): Arduino sketch, Python scripts, datasets
+- [Datasheets and drawings (PDF)](/hardware/devices/ardeeg/connections#documents-pdf)
 - [Noise elimination](/hardware/signal-quality/noise-elimination): getting a clean signal
 - [PiEEG-8](/hardware/devices/pieeg-8): the Raspberry Pi version
 - [Buy ardEEG](https://pieeg.com/ardeeg/)
