@@ -2,6 +2,7 @@ export default {
   "index": "Device Overview",
   "pieeg-8": "PiEEG-8",
   "pieeg-16": "PiEEG-16",
+  "pieeg-24": "PiEEG-24",
   "jneeg": "JNEEG",
   "ardeeg": "ardEEG",
   "ironbci": "IronBCI",
