@@ -1,0 +1,77 @@
+---
+title: "Connection & Pinout"
+description: "IronBCI-16 electrode headers, reference and bias, MCU board headers (Micro-USB, SWD, UART, I²C), board-to-board signals and a suggested 16-channel montage."
+---
+
+import { Callout } from 'nextra/components'
+
+# Connection & Pinout
+
+IronBCI-16 is two round boards: the **ADC board** (2 × ADS1299, electrode headers) at the bottom and the **MCU board** (STM32WB55, Bluetooth, power input) on top.
+
+![What's on the IronBCI-16 board](/images/hardware/2026/14/ironbci16_overview.webp)
+
+| Part | What it is |
+|---|---|
+| **10-pin header** (ADC board) | E1–E8, BIAS, REF · ADS1299 #1 |
+| **8-pin header** (ADC board) | E9–E16 · ADS1299 #2 |
+| **STM32WB55** | MCU and Bluetooth LE 5 radio |
+| **Chip antenna** | 2.4 GHz, at the edge of the MCU board |
+| **Micro-USB** | 5 V input from a power bank. Not a data port. |
+| **Isolated DC-DC** | Mornsun B0505S on the 5 V input |
+| **SWD** | Programming header |
+| **UART · I²C** | Expansion headers |
+| **LSM6DS3** | Accelerometer + gyroscope, underside of the MCU board |
+
+## Electrode headers
+
+![IronBCI-16 electrode connections](/images/hardware/2026/14/ironbci16_electrodes.webp)
+
+| Header | Pins, in order (top view) | Chip |
+|---|---|---|
+| **10-pin** (top edge) | E1, E2, E3, E4, E5, E6, E7, E8, BIAS, REF (left to right) | ADS1299 #1 |
+| **8-pin** (left edge) | E16, E15, E14, E13, E12, E11, E10, E9 (top to bottom) | ADS1299 #2 |
+
+- **REF:** reference electrode, usually a clip on the **left** earlobe. Shared by all 16 channels.
+- **BIAS:** bias (driven ground), usually a clip on the **right** earlobe.
+- Each **E** pin takes one electrode. Unused inputs can stay open; ignore their channels in software.
+
+## Suggested montage
+
+10-20 system, the same as the PiEEG-16 default.
+
+| Channels | Sites |
+|---|---|
+| **1–8** | Fp1, Fp2, C3, C4, P7, P8, O1, O2 |
+| **9–16** | F7, F8, F3, F4, T7, T8, P3, P4 |
+
+## MCU board headers
+
+| Header | Pins (in order) | Use |
+|---|---|---|
+| **Micro-USB** | 5 V, GND | Power from a power bank only |
+| **SWD** | RST · SWDIO · GND · SWCLK | Flash firmware with an ST-LINK |
+| **UART** | GND · 5V · TX (PA9) · RX (PA10) | Debug or a wired data link |
+| **I²C** | GND · reserved · 3.2V · SDA (PB9) · SCL (PB8) | Add sensors |
+
+## Board-to-board signals
+
+A 7-pin header carries SPI and the two chip-select and data-ready lines; a 2-pin header carries isolated 5 V to the ADC board.
+
+| Signal | STM32WB55 pin | ADS1299 |
+|---|---|---|
+| SCLK | PA1 | both chips |
+| MOSI | PA7 | DIN, both chips |
+| MISO | PA6 | DOUT, both chips |
+| CS1 | PA5 | chip #1, E1–E8 |
+| DRDY1 | PA4 | chip #1 |
+| CS2 | PA2 | chip #2, E9–E16 |
+| DRDY2 | PB3 | chip #2 |
+
+<Callout type="info">
+  Mount the MCU board on top of the ADC board so the 7-pin and 2-pin headers line up. Four M2 standoffs hold the stack together.
+</Callout>
+
+## 3D model
+
+<Model3D src="/images/hardware/2026/14/ironbci16_3d.html" title="IronBCI-16 interactive 3D model" />

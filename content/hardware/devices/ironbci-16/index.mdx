@@ -1,0 +1,107 @@
+---
+title: "IronBCI-16 Intro"
+description: "IronBCI-16 — an open-source 16-channel wireless brain-computer interface: two TI ADS1299 chips and an STM32WB55 streaming EEG, EMG, ECG and EOG over Bluetooth LE 5."
+---
+
+import { Cards, Callout } from 'nextra/components'
+
+# IronBCI-16
+
+**16 channels of EEG, no cables.**
+
+IronBCI-16 is a compact, battery-powered brain-computer interface. Two Texas Instruments **ADS1299** chips read 16 channels of biosignals (EEG, EMG, ECG and EOG) at 24-bit precision, and an **STM32WB55** streams them over **Bluetooth LE 5** to a browser, a phone or your own code. The whole system is two stacked round boards, 50 mm across.
+
+<img src="/images/hardware/2026/14/ironbci16_board_photo.webp" alt="IronBCI-16 two-board stack" style={{width: "70%", minWidth: 240, display: "block", margin: "1.5rem auto"}} />
+
+<Callout type="warning">
+  IronBCI-16 is **not a medical device**. It is a tool for research, education and engineering. Run it **from a 5 V power bank or battery only**, never from the mains. Read [Safety](/hardware/devices/ironbci-16/safety) before the first recording.
+</Callout>
+
+## At a glance
+
+| | |
+|---|---|
+| **Channels** | 16 biosignal inputs, plus reference and bias |
+| **Converters** | 2 × TI ADS1299, 24-bit, 8 channels each |
+| **Sample rate** | 250 SPS per channel |
+| **Noise** | About 1 µVpp |
+| **Signals** | EEG, EMG, ECG, EOG |
+| **Wireless** | Bluetooth LE 5, STM32WB55, advertises as `IRONBCI_16` |
+| **Electrodes** | Dry or wet Ag/AgCl, 2.54 mm right-angle headers |
+| **Extras** | LSM6DS3 accelerometer + gyroscope, UART, I²C and SWD headers |
+| **Software** | PiEEG Cloud (browser), JavaScript SDK, Python SDK |
+| **Power** | 5 V on Micro-USB, from a power bank only |
+| **Size** | Ø 50 mm, two stacked boards |
+
+## The board
+
+<Model3D src="/images/hardware/2026/14/ironbci16_3d.html" title="IronBCI-16 interactive 3D model" />
+
+Tap **Parts** in the model to open the stack and see the main components. Every connector is described in [Connection & Pinout](/hardware/devices/ironbci-16/connections).
+
+## How it works
+
+Two boards, one radio, all on battery power.
+
+```
+ Electrodes 1–8   ─► ADS1299 #1 ─┐             ┌─► PiEEG Cloud (Chrome / Edge)
+ Electrodes 9–16  ─► ADS1299 #2 ─┼─SPI─► STM32WB55 ─BLE 5─┼─► JavaScript SDK
+ Reference + bias (ear clips) ───┘     (MCU board)        └─► Python SDK (bleak)
+        ADC board                           ▲
+                          5 V power bank ───┘  Micro-USB → isolated DC-DC
+```
+
+1. **Measure:** both ADS1299 sample their 8 channels at 250 SPS.
+2. **Pack:** the STM32WB55 reads chip 1 and chip 2 over SPI and packs two 16-channel samples into each Bluetooth notification.
+3. **Use:** PiEEG Cloud, the JavaScript SDK or the Python SDK turn the stream into 16 channels in microvolts.
+
+![What's on the IronBCI-16 board](/images/hardware/2026/14/ironbci16_overview.webp)
+
+## IronBCI-8, IronBCI-16 or PiEEG-16?
+
+| | IronBCI-8 | IronBCI-16 | PiEEG-16 |
+|---|---|---|---|
+| **Channels** | 8 | 16 | 16 |
+| **Link** | Bluetooth LE | Bluetooth LE 5 | Raspberry Pi (SPI) |
+| **Boards** | 3-board stack with LiPo | 2-board stack, power bank | Pi shield |
+| **Software** | PiEEG Cloud, PiEEG Server, SDKs | PiEEG Cloud, JS SDK, Python SDK | PiEEG Server, SDK |
+| **Best for** | Wearable basics | Wireless full-head EEG | Desk setups on a Pi |
+
+See [IronBCI-8](/hardware/devices/ironbci) and [PiEEG-16](/hardware/devices/pieeg-16).
+
+## What you can measure
+
+| Signal | What it shows | Typical first test |
+|---|---|---|
+| **EEG** | Brain rhythms across the head | Close your eyes and watch alpha (8–13 Hz) rise on O1 and O2 |
+| **EMG** | Muscle activity | Clench the jaw or a fist |
+| **ECG** | Heart activity | Electrodes on the chest or wrists |
+| **EOG** | Eye movements and blinks | Blink and watch Fp1 and Fp2 |
+
+See real recordings in [Signals & Datasets](/hardware/devices/ironbci-16/examples).
+
+## Where to get it
+
+IronBCI-16 is offered as the **IronBCI-16 Pro** reward in the [PiEEG XR Kickstarter campaign](https://www.kickstarter.com/projects/42415505/pieeg-xr-neural-face-interface-for-spatial-computing). See also the [IronBCI-16 store page](https://pieeg.com/store/ironbci-16).
+
+## Get started
+
+<Cards>
+  <Cards.Card title="What's in the Box" href="/hardware/devices/ironbci-16/required-equipment" />
+  <Cards.Card title="How to Start" href="/hardware/devices/ironbci-16/setup" />
+  <Cards.Card title="Connection & Pinout" href="/hardware/devices/ironbci-16/connections" />
+  <Cards.Card title="Software" href="/hardware/devices/ironbci-16/software" />
+</Cards>
+
+## Related
+
+- [IronBCI-16 in the store](https://pieeg.com/store/ironbci-16): datasheet, 3D model, interactive guide
+- [PiEEG Cloud](/cloud): connect in the browser
+- [JavaScript SDK](/software/api/javascript-sdk): `connectBLE({ device: 'ironbci-16' })`
+- [GitHub: IronBCI_16](https://github.com/pieeg-club/IronBCI_16): firmware, Python SDK, datasets
+
+## Support
+
+- **Discord:** [discord.gg/5Ps24p47](https://discord.gg/5Ps24p47)
+- **GitHub:** [github.com/pieeg-club](https://github.com/pieeg-club)
+- **Email:** [pieeg@pieeg.com](mailto:pieeg@pieeg.com)

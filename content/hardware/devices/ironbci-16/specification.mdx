@@ -1,0 +1,76 @@
+---
+title: "Specification"
+description: "IronBCI-16 technical specification: two ADS1299, STM32WB55 Bluetooth LE 5, power, mechanical data, key components and documents."
+---
+
+import { Callout } from 'nextra/components'
+
+# Specification
+
+<img src="/images/hardware/2026/14/ironbci16_main.webp" alt="IronBCI-16" style={{width: "70%", minWidth: 240, display: "block", margin: "1.5rem auto"}} />
+
+## Signal acquisition
+
+| | |
+|---|---|
+| **Channels** | 16 single-ended inputs (2 × 8) + REF + BIAS |
+| **Converters** | 2 × TI ADS1299, 24-bit delta-sigma |
+| **Sample rate** | 250 SPS per channel (`CONFIG1 = 0x96`) |
+| **Gain** | 1 (firmware default; ADS1299 supports 1–24) |
+| **Reference** | 4.5 V internal, SRB1 reference shared by all inputs |
+| **Input noise** | About 1.0 µVpp |
+| **Signals** | EEG, EMG, ECG, EOG |
+| **Electrodes** | Dry or wet Ag/AgCl, 2.54 mm right-angle headers (10 + 8 pins) |
+
+## Wireless and processing
+
+| | |
+|---|---|
+| **MCU** | STM32WB55CG (Arm Cortex-M4 + Cortex-M0+ radio core) |
+| **Radio** | Bluetooth LE 5, Johanson 2.4 GHz chip antenna |
+| **Advertised name** | `IRONBCI_16` |
+| **Data** | 192-byte notifications = 2 samples × 16 channels × 3 bytes |
+| **Motion sensor** | LSM6DS3 accelerometer + gyroscope |
+| **Expansion** | UART, I²C, SWD headers |
+
+## Power
+
+| | |
+|---|---|
+| **Input** | 5 V on Micro-USB, from a power bank or battery only |
+| **Isolation** | Isolated DC-DC converter (Mornsun B0505S-2WR3) on the input |
+| **Analog supplies** | LT3042 × 2, LT3094, MAX660 |
+| **MCU supply** | LD39050, 3.3 V |
+
+## Mechanical
+
+![IronBCI-16 dimensions](/images/hardware/2026/14/ironbci16_dimensions.webp)
+
+| | |
+|---|---|
+| **Boards** | 2 × round, Ø 50.1 mm, 2 copper layers, black solder mask |
+| **Mounting holes** | 4 × Ø 3.0 mm, 33.2 × 29.9 mm pattern (top view) |
+| **Stack** | ADC board below, MCU board on top, M2 standoffs |
+| **Board-to-board** | 7-pin signal header + 2-pin power header |
+
+## Software support
+
+| Software | Use |
+|---|---|
+| [PiEEG Cloud](/cloud) | Browser, Web Bluetooth (Chrome / Edge) |
+| [JavaScript SDK](/software/api/javascript-sdk) | `connectBLE({ device: 'ironbci-16' })` |
+| [Python SDK](https://github.com/pieeg-club/IronBCI_16/tree/main/python_SDK) | `Graph.py`, `Save_Data.py` (bleak) |
+| PiEEG Server | Not supported yet |
+
+## Documents (PDF)
+
+| Document | Doc. no. | Pages |
+|---|---|---|
+| [IronBCI-16 Product Datasheet](https://pieeg.com/docs/ironbci-16/IB16-DS-001_IronBCI-16_Product_Datasheet.pdf) | IB16-DS-001 | 3 |
+| [Mechanical & Dimensional Drawing](https://pieeg.com/docs/ironbci-16/IB16-MD-002_IronBCI-16_Mechanical_Dimensional_Drawing.pdf) | IB16-MD-002 | 2 |
+| [PCB & Manufacturing Specification](https://pieeg.com/docs/ironbci-16/IB16-PCB-003_IronBCI-16_PCB_Manufacturing_Specification.pdf) | IB16-PCB-003 | 2 |
+| [Connector Pinout & Electrode Guide](https://pieeg.com/docs/ironbci-16/IB16-PIN-004_IronBCI-16_Connector_Pinout_Electrode_Guide.pdf) | IB16-PIN-004 | 2 |
+| [Quick Start & Safety Guide](https://pieeg.com/docs/ironbci-16/IB16-QSG-005_IronBCI-16_Quick_Start_Safety_Guide.pdf) | IB16-QSG-005 | 1 |
+| [Bluetooth Interface & Software Guide](https://pieeg.com/docs/ironbci-16/IB16-SW-006_IronBCI-16_Bluetooth_Interface_Software_Guide.pdf) | IB16-SW-006 | 2 |
+
+All six in one file: [IronBCI-16_Documentation_Set.zip](https://pieeg.com/docs/ironbci-16/IronBCI-16_Documentation_Set.zip).

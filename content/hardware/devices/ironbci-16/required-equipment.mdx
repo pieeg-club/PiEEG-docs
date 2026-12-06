@@ -1,0 +1,42 @@
+---
+title: "What's in the Box"
+description: "Contents of the IronBCI-16 package and the extra items you need to start recording."
+---
+
+import { Callout } from 'nextra/components'
+
+# What's in the Box
+
+## Included
+
+| Item | Details |
+|---|---|
+| **1 × IronBCI-16** | ADC board (2 × ADS1299) and Bluetooth board (STM32WB55), assembled on standoffs, with 2.54 mm electrode headers |
+
+![IronBCI-16, 3D view](/images/hardware/2026/14/ironbci16_board_3d.webp)
+
+The firmware, Python SDK and example datasets are a free download from [GitHub](https://github.com/pieeg-club/IronBCI_16).
+
+## Not included
+
+| Item | Requirements | More |
+|---|---|---|
+| **5 V power bank** | 5 V output, with a short Micro-USB cable | [Power bank](/hardware/accessories/power-bank) |
+| **Electrodes** | 16 EEG electrodes (dry or wet Ag/AgCl) with 2.54 mm connectors, plus **2 ear-clip electrodes** for reference and bias | [Electrodes](/hardware/accessories/electrodes) |
+| **EEG cap or headband** | Holds the electrodes on the scalp (10-20 system). A cap with 16 or more positions, or DIY. | [Cap](/hardware/accessories/cap) |
+| **Receiving device** | Laptop, Android phone or tablet with Bluetooth LE and Chrome or Edge, or a computer with Python 3.8+ | [Software](/hardware/devices/ironbci-16/software) |
+| **Conductive gel** | Only for wet electrodes | [Electrodes](/hardware/accessories/electrodes) |
+
+<Callout type="warning">
+  **Battery only.** Power IronBCI-16 from a power bank or battery. Never use a wall charger, a desk power supply or a USB port of a mains-powered computer while electrodes are on a person.
+</Callout>
+
+## Checklist
+
+- [ ] IronBCI-16
+- [ ] Charged 5 V power bank and a Micro-USB cable
+- [ ] 16 electrodes and 2 ear clips
+- [ ] EEG cap or headband (and gel if you use wet electrodes)
+- [ ] Chrome or Edge with Bluetooth LE, or Python 3.8+
+
+Next: [How to Start](/hardware/devices/ironbci-16/setup)

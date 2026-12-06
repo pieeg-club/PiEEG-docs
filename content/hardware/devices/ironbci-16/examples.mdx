@@ -1,0 +1,55 @@
+---
+title: "Signals & Datasets"
+description: "Real IronBCI-16 recordings over Bluetooth: chewing and blinking, and resting EEG with eyes open. Datasets on GitHub."
+---
+
+import { Callout } from 'nextra/components'
+
+# Signals & Datasets
+
+Both recordings were made with IronBCI-16 over Bluetooth and are in the [datasets folder](https://github.com/pieeg-club/IronBCI_16/tree/main/datasets) on GitHub.
+
+## Chewing and blinking
+
+Jaw movement shows up as fast EMG bursts across the channels; blinks are the large slow dips on the front channels.
+
+![IronBCI-16 chewing and blinking, 16 channels](/images/hardware/2026/14/ironbci16_wireless_data.webp)
+
+## Eyes open, at rest
+
+Resting EEG on all 16 channels.
+
+![IronBCI-16 resting EEG with eyes open](/images/hardware/2026/14/ironbci16_eyes_open.webp)
+
+## Datasets
+
+| File | What it is | Samples |
+|---|---|---|
+| `Chewing_Blinking.csv` | Chewing and blinking, 16 channels | 1,842 |
+| `eyes_open.csv` | Resting EEG, eyes open, 16 channels | 904 |
+
+Each file has a `timestamp` column (Unix time, seconds) and `ch1` to `ch16` in µV.
+
+<Callout type="info">
+  The boards sample at 250 SPS, but the timestamps in these files give about 87 samples per second: the Bluetooth host dropped packets. Use the timestamps rather than a fixed 250 SPS when you filter or compute spectra, and check the sample count against the recording time in your own recordings.
+</Callout>
+
+### Open a dataset in Python
+
+```python
+import pandas as pd
+
+df = pd.read_csv("eyes_open.csv")
+eeg = df[[f"ch{i}" for i in range(1, 17)]].to_numpy()   # µV
+t = df["timestamp"].to_numpy() - df["timestamp"].iloc[0]  # seconds
+print(eeg.shape, t[-1])
+```
+
+## Record your own
+
+```bash
+python Graph.py --csv my_recording.csv
+python Save_Data.py --samples 2500 --out my_recording.xlsx
+```
+
+Share your recordings on [Discord](https://discord.gg/5Ps24p47).

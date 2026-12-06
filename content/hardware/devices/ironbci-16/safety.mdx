@@ -1,0 +1,44 @@
+---
+title: "Safety"
+description: "Read before using IronBCI-16 on a person: battery-only operation, isolation and responsible use."
+---
+
+import { Callout } from 'nextra/components'
+
+# Safety
+
+**Read this before putting electrodes on anyone.**
+
+<Callout type="warning">
+  IronBCI-16 is **not a medical device** and has not been certified by any regulator for use with the human body. It is an engineering development and evaluation board for research and education. You use it at your own risk.
+</Callout>
+
+## Rules
+
+1. **Battery only.** Power IronBCI-16 from a 5 V power bank or battery while electrodes are on a person.
+2. **No mains connection of any kind.** No wall charger, no desk power supply, no USB cable to a mains-powered computer.
+3. **No diagnosis.** Don't use IronBCI-16 to diagnose, monitor or treat any medical condition.
+4. **Implanted devices.** Don't use it on a person with a pacemaker or other implanted electronic device without a physician's approval.
+5. **Skin.** Use clean, intact skin. Stop if the skin becomes irritated, and clean off gel after each session.
+6. **Exposed electronics.** The boards have no case. Handle them by the edges, use anti-static precautions and keep liquids away.
+
+## Power while recording
+
+| Setup | While electrodes are on | Why |
+|---|---|---|
+| **IronBCI-16 on a 5 V power bank** | ✅ Safe | No path to the mains. |
+| **Laptop or phone on battery, connected over Bluetooth** | ✅ Safe | No cable to the board or the person. |
+| **Power bank plugged into its charger** | ❌ Never | Connects the person to the mains through the electrodes. |
+| **Micro-USB to a mains-powered computer** | ❌ Never | Same reason. |
+
+<Callout type="error">
+  The on-board isolated DC-DC converter is **not** certified patient isolation. Safety depends on running from a battery.
+</Callout>
+
+## Good practice
+
+- Charge the power bank **before** the session, never during it.
+- Check every cable before each session. An adult or supervisor checks the setup when students use it.
+- Clean electrodes with water after use and let them dry.
+
+See also the general [PiEEG safety](/hardware/safety) and [liabilities](/hardware/safety/liabilities) pages.

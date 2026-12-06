@@ -1,0 +1,79 @@
+---
+title: "Software"
+description: "IronBCI-16 software: PiEEG Cloud in the browser, the JavaScript SDK, the Python SDK and the raw Bluetooth LE protocol."
+---
+
+import { Callout } from 'nextra/components'
+
+# Software
+
+IronBCI-16 is a Bluetooth LE peripheral. Use it from the browser, from JavaScript or from Python, or write your own client with the protocol below.
+
+<Callout type="info">
+  **PiEEG Server does not list IronBCI-16 yet** (its IronBCI support is 8 channels). Use PiEEG Cloud, the JavaScript SDK or the Python SDK.
+</Callout>
+
+## PiEEG Cloud (browser)
+
+Open [PiEEG Cloud](/cloud) in **Chrome or Edge**, choose **IronBCI-16**, and pick **IRONBCI_16** in the Bluetooth list. You get the live view, filters, detectors and CSV recording with nothing to install. Works on Windows, macOS, ChromeOS and Android.
+
+## JavaScript SDK
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/pieeg-club/PiEEG-server@main/pieeg.js"></script>
+<script>
+  const eeg = new PiEEG();
+  document.getElementById('connect').addEventListener('click', async () => {
+    await eeg.connectBLE({ device: 'ironbci-16' });
+    eeg.onData((channels, timestamp) => { /* 16 values in µV */ });
+  });
+</script>
+```
+
+Full reference: [JavaScript SDK](/software/api/javascript-sdk).
+
+## Python SDK
+
+In [github.com/pieeg-club/IronBCI_16](https://github.com/pieeg-club/IronBCI_16/tree/main/python_SDK), Windows, macOS or Linux, Python 3.8+.
+
+```bash
+git clone https://github.com/pieeg-club/IronBCI_16
+cd IronBCI_16/python_SDK
+pip install bleak numpy pyqtgraph PyQt5 openpyxl
+```
+
+| Script | What it does |
+|---|---|
+| `Graph.py` | Fast live plot of all 16 channels (pyqtgraph). Options: `--address`, `--window`, `--csv` |
+| `Save_Data.py` | Records a fixed number of samples to Excel. Options: `--samples`, `--out`, `--address`, `--raw` |
+
+```bash
+python Graph.py                                  # live plot
+python Graph.py --csv eeg.csv --window 5         # plot and log to CSV
+python Save_Data.py --samples 2500 --out session1.xlsx
+python Save_Data.py --address XX:XX:XX:XX:XX:XX  # skip the scan
+```
+
+## Bluetooth LE protocol
+
+| Item | Value |
+|---|---|
+| Advertised name | `IRONBCI_16` |
+| Service UUID | `0000fe40-cc7a-482a-984a-7f2ed5b3e58f` |
+| Notify characteristic (data) | `0000fe42-8e22-4541-9d4c-21edae82ed19` |
+| Write characteristic | `0000fe41-8e22-4541-9d4c-21edae82ed19` |
+| Pairing | None needed |
+| Streaming starts | When a client enables notifications |
+
+Each notification is **192 bytes**: 2 samples × 16 channels × 3 bytes. Inside a sample, channel 1 comes first and channel 16 last; channels 1–8 come from ADS1299 #1 and 9–16 from #2. Each value is 24-bit two's complement, most significant byte first.
+
+```python
+code = (b0 << 16) | (b1 << 8) | b2
+if code & 0x800000:
+    code -= 1 << 24
+uV = code * 4.5 / 2**23 * 1e6     # 0.536 µV per count, gain 1
+```
+
+## Firmware
+
+The STM32WB55 firmware sets both ADS1299 to 250 SPS (`CONFIG1 = 0x96`), internal reference on (`CONFIG3 = 0xE0`), SRB1 reference to all inputs (`MISC1 = 0x20`) and gain 1. A ready-to-flash `.hex` is in the [Framework](https://github.com/pieeg-club/IronBCI_16/tree/main/Framework) folder on GitHub; flash it with an ST-LINK on the SWD header.

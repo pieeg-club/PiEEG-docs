@@ -1,0 +1,67 @@
+---
+title: "How to Start"
+description: "Set up IronBCI-16: power it from a battery, connect the electrodes and stream 16 channels over Bluetooth."
+---
+
+import { Callout, Steps } from 'nextra/components'
+
+# How to Start
+
+From the box to 16 live channels in about 10 minutes. No drivers and no install for the browser path.
+
+<Callout type="warning">
+  Power IronBCI-16 from a **5 V power bank or battery** only. See [Safety](/hardware/devices/ironbci-16/safety).
+</Callout>
+
+<Steps>
+
+### Charge the power bank
+
+Charge it **before** the session. Never record while the power bank is charging.
+
+### Connect the electrodes
+
+Clip **REF** to the left earlobe and **BIAS** to the right earlobe (on the 10-pin header). Connect **E1–E8** to the 10-pin header and **E9–E16** to the 8-pin header. A suggested montage is in [Connection & Pinout](/hardware/devices/ironbci-16/connections).
+
+![IronBCI-16 electrode connections](/images/hardware/2026/14/ironbci16_electrodes.webp)
+
+### Power on
+
+Plug the power bank into the **Micro-USB** socket. The board starts advertising over Bluetooth as **IRONBCI_16**.
+
+### Connect in the browser
+
+Open [PiEEG Cloud](/cloud) in **Chrome or Edge**, choose **IronBCI-16** and pick **IRONBCI_16** in the Bluetooth list. No pairing is needed. All 16 channels start streaming at 250 SPS.
+
+<Callout type="info">
+  Only one app can hold the Bluetooth link at a time. Disconnect the browser before you run a Python script, and the other way round.
+</Callout>
+
+### Check the signal
+
+Blink: Fp1 and Fp2 show large slow dips. Clench your jaw: fast bursts appear on every channel. Close your eyes: alpha (8–13 Hz) rises on O1 and O2.
+
+### Record
+
+Record to CSV in PiEEG Cloud, or use the Python SDK:
+
+```bash
+git clone https://github.com/pieeg-club/IronBCI_16
+cd IronBCI_16/python_SDK
+pip install bleak numpy pyqtgraph PyQt5 openpyxl
+python Graph.py                                   # live plot
+python Save_Data.py --samples 2500 --out session1.xlsx
+```
+
+More in [Software](/hardware/devices/ironbci-16/software).
+
+</Steps>
+
+## Tips for a clean signal
+
+- Power bank only, nothing plugged into the mains near the person.
+- Good skin contact: clean the skin, use gel with wet electrodes.
+- Keep electrode cables short and close together.
+- Keep phones and Wi-Fi routers away from the board.
+
+See [Noise elimination](/hardware/signal-quality/noise-elimination).

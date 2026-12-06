@@ -1,0 +1,38 @@
+---
+title: "Troubleshooting"
+description: "Fix common IronBCI-16 problems: device not found, no data after connecting, channels 9–16 missing, noise and dropped samples."
+---
+
+import { Callout } from 'nextra/components'
+
+# Troubleshooting
+
+## Connection
+
+| Problem | Cause | Fix |
+|---|---|---|
+| `IRONBCI_16` not in the Bluetooth list | No power, or another app holds the link | Check the power bank is on; close other apps or browser tabs connected to the board; unplug and replug the power bank |
+| Browser shows no Bluetooth button | Browser without Web Bluetooth | Use Chrome or Edge; on Linux enable Web Bluetooth in `chrome://flags` |
+| Connects, but no data | Notifications not enabled, or an old bond on Windows | Reconnect; on Windows remove the device in Bluetooth settings and connect again (no pairing is needed) |
+| Python: `Missing bleak` | Package not installed | `pip install bleak numpy pyqtgraph PyQt5 openpyxl` |
+| Python finds nothing | Scan too short, or the browser holds the link | Disconnect the browser; pass the address with `--address XX:XX:XX:XX:XX:XX` |
+| Link drops while recording | Distance or interference | Keep the board within a few metres of the receiver, away from Wi-Fi routers |
+
+## Data
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Channels 1–8 fine, 9–16 flat or full scale | ADS1299 #2 not responding | Check the 7-pin board-to-board header is fully seated; power-cycle the board |
+| Fewer samples than expected | Bluetooth packet loss | Check the sample count against the recording time; move closer; use a host with a short connection interval |
+| Strong 50 Hz / 60 Hz on all channels | Mains interference | Power bank only, unplug chargers, move away from monitors and power cables |
+| One channel very large or drifting | Loose electrode or poor contact | Check the electrode and its pin, clean the skin, add gel |
+| Everything noisy, even with good contact | REF or BIAS not connected | Clip REF and BIAS (last two pins of the 10-pin header) to the earlobes |
+| Big spikes when moving | Cable motion | Keep cables short and fixed; sit still |
+
+## Firmware
+
+To reflash, connect an ST-LINK to the **SWD** header (RST, SWDIO, GND, SWCLK) and program the `.hex` from the [Framework folder](https://github.com/pieeg-club/IronBCI_16/tree/main/Framework) with STM32CubeProgrammer.
+
+<Callout type="info">
+  Still stuck? Post a screenshot of the live view and your setup on [Discord](https://discord.gg/5Ps24p47) or email [pieeg@pieeg.com](mailto:pieeg@pieeg.com).
+</Callout>
