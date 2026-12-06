@@ -6,6 +6,7 @@ export default {
   "jneeg": "JNEEG",
   "ardeeg": "ardEEG",
   "ironbci": "IronBCI",
+  "ironbci-16": "IronBCI-16",
   "microbci": "MicroBCI",
   "ironbci-32": "IronBCI-32",
   "Octopus_16": "Octopus 16",
