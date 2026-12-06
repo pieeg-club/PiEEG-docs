@@ -1,0 +1,106 @@
+---
+title: "How to Start"
+description: "Set up the PiEEG-24: prepare the Raspberry Pi, mount the shield, install the SDK and run the self-test."
+---
+
+import { Callout, Steps } from 'nextra/components'
+
+# How to Start
+
+From a new Raspberry Pi to the first 24-channel recording in about 20 minutes. The order matters: **check the board first with the self-test (no electrodes), then connect electrodes.**
+
+<Callout type="warning">
+  Power everything from a **5 V battery** (power bank). Never connect the Pi, the monitor or anything else that touches the PiEEG-24 to the mains while electrodes are on a person. See [Safety](/hardware/devices/pieeg-24/safety).
+</Callout>
+
+<Steps>
+
+### Prepare the Raspberry Pi
+
+Flash **Raspberry Pi OS** (64-bit recommended) to a microSD card with [Raspberry Pi Imager](https://www.raspberrypi.com/software/). PiEEG-24 works with a Raspberry Pi 3, 4 or 5. Boot the Pi once and update it:
+
+```bash
+sudo apt update && sudo apt full-upgrade -y
+```
+
+### Enable SPI
+
+```bash
+sudo raspi-config
+```
+
+Go to **Interface Options → SPI → Yes**, then reboot.
+
+Chips 2 and 3 use **GPIO19** and **GPIO21** as chip selects, so these pins must be free. Open the boot config and make sure **no SPI1 overlay** (`dtoverlay=spi1-...`) and **no I²S audio HAT overlay** is enabled:
+
+```bash
+sudo nano /boot/firmware/config.txt
+```
+
+(On older systems the file is `/boot/config.txt`.) Reboot after any change.
+
+### Mount the shield
+
+**Turn the Pi off first.** Press the PiEEG-24 onto the 40-pin header so it covers all 40 pins: pin 1 of the shield (square pad) goes on pin 1 of the Pi. The board sits right above the Pi; use M2.5 standoffs in the four corner holes.
+
+![PiEEG-24 to Raspberry Pi pin map](/images/hardware/2026/13/pieeg24_gpio.webp)
+
+Power the Pi from the **power bank**. The power LED **D1** on the shield lights up.
+
+### Install the SDK
+
+```bash
+sudo apt install -y git python3-spidev python3-numpy python3-scipy python3-matplotlib python3-openpyxl
+git clone https://github.com/pieeg-club/PiEEG-24.git
+cd PiEEG-24/SDK
+```
+
+If you prefer pip: `pip install -r requirements.txt` (plus `openpyxl` for `record.py`) inside a virtual environment.
+
+<Callout type="info">
+  If **PiEEG Server** is installed from a PiEEG-8 or PiEEG-16, stop it first; it holds the SPI and GPIO pins. `python3 reset_gpio.py` stops it and frees the pins. PiEEG Server does not support the PiEEG-24.
+</Callout>
+
+### Run the self-test (no electrodes)
+
+```bash
+python3 selftest.py
+```
+
+It checks that all three ADS1299 answer (ID `0x3E`), that each delivers data at the right rate, the noise of all 24 channels with the inputs shorted inside the chips, and the internal 1 Hz test signal on every channel. It prints **PASS/FAIL** and saves `pieeg24_selftest.png`.
+
+![PiEEG-24 self-test report](/images/hardware/2026/13/pieeg24_selftest.webp)
+
+A healthy board shows noise below 1 µV rms on every channel and the same square wave on all 24. If something fails, see [Troubleshooting](/hardware/devices/pieeg-24/troubleshooting).
+
+### Connect the electrodes
+
+Clip **Ref** to the left ear and **Bias** to the right ear (top two pins of J2). Then connect the electrodes: **E1–E8** on J2, **E9–E16** on J3, **E17–E24** on J4. A suggested montage is in [Connection & Pinout](/hardware/devices/pieeg-24/connections).
+
+### Watch the signal live
+
+```bash
+python3 plot_live.py
+```
+
+All 24 channels scroll on screen, filtered 1–40 Hz with a 50 Hz notch (use `--notch 60` in 60 Hz countries). Blink: Fp1 and Fp2 show large dips. Close your eyes: alpha (8–13 Hz) rises on O1, Oz and O2.
+
+### Record
+
+```bash
+python3 plot_live.py --save rec.csv     # live view + CSV
+python3 record.py --seconds 60           # 60 s to Excel, with a summary sheet
+```
+
+More options in [Software](/hardware/devices/pieeg-24/software).
+
+</Steps>
+
+## Tips for a clean signal
+
+- Run **everything** from the battery: Pi, monitor, keyboard. Unplug chargers.
+- Use wired peripherals; keep phones and Wi-Fi routers away.
+- Good skin contact: clean the skin, use gel with wet electrodes.
+- Keep electrode cables short and close together.
+
+See [Noise elimination](/hardware/signal-quality/noise-elimination).

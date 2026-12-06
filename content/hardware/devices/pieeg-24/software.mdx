@@ -1,0 +1,138 @@
+---
+title: "Software"
+description: "PiEEG-24 Python SDK: driver, self-test, live plot, recording to CSV and Excel, and using the data in your own code."
+---
+
+import { Callout } from 'nextra/components'
+
+# Software
+
+PiEEG-24 comes with an open-source **Python SDK** on [GitHub](https://github.com/pieeg-club/PiEEG-24/tree/main/SDK). It reads all three ADS1299 chips and gives you 24 channels in microvolts, ready for NumPy, SciPy, MNE or your own machine-learning code.
+
+<Callout type="info">
+  **PiEEG Server does not support the PiEEG-24** (it covers PiEEG-8, PiEEG-16, JNEEG and IronBCI). Use the SDK below, and stop PiEEG Server if it is installed: `python3 reset_gpio.py`.
+</Callout>
+
+## Install
+
+```bash
+sudo apt install -y git python3-spidev python3-numpy python3-scipy python3-matplotlib python3-openpyxl
+git clone https://github.com/pieeg-club/PiEEG-24.git
+cd PiEEG-24/SDK
+```
+
+SPI must be on, and SPI1 / I²S audio overlays off. See [How to Start](/hardware/devices/pieeg-24/setup).
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `selftest.py` | Hardware check without electrodes: chip IDs, data rate, noise with shorted inputs, internal test signal. Prints PASS/FAIL and saves `pieeg24_selftest.png`. |
+| `plot_live.py` | Live plot of all 24 channels, with filters, keyboard controls and optional CSV recording |
+| `record.py` | Records to an Excel file with a `data` sheet and a `summary` sheet (mean, rms, min, max, peak-to-peak per channel) |
+| `record_short.py` | Records with all inputs shorted inside the chips, to measure the noise floor |
+| `one_channel.py` | Large live view of one channel; the other 23 are shorted |
+| `reset_gpio.py` | Stops PiEEG Server and any process holding the SPI or GPIO pins |
+| `pieeg24.py` | The driver, for your own code |
+
+Every script has `--mock` to try it without hardware (on any computer).
+
+### selftest.py
+
+```bash
+python3 selftest.py                 # 4 s test, report in pieeg24_selftest.png
+python3 selftest.py --seconds 10 --out board42.png
+```
+
+### plot_live.py
+
+```bash
+python3 plot_live.py                          # 250 SPS, 1–40 Hz, 50 Hz notch
+python3 plot_live.py --notch 60               # 60 Hz mains
+python3 plot_live.py --rate 500 --seconds 10  # 500 SPS, 10 s window
+python3 plot_live.py --raw                    # no filters
+python3 plot_live.py --save rec.csv           # also record to CSV
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--mode` | `normal` | `normal` (electrodes), `test` (internal square wave), `short` (inputs shorted) |
+| `--rate` | `250` | 250, 500 or 1000 SPS |
+| `--seconds` | `5` | Width of the window |
+| `--lo` / `--hi` | `1` / `40` | Band-pass filter, Hz |
+| `--notch` | `50` | Mains notch, Hz; `0` turns it off |
+| `--raw` | off | Show unfiltered data |
+| `--scale` | auto | µV between channel traces |
+| `--save` | — | CSV file to record to |
+
+**Keys in the plot window:** `n` normal, `t` test signal, `s` shorted inputs, `+` / `-` zoom, `a` auto-scale.
+
+### record.py
+
+```bash
+python3 record.py --seconds 60                    # normal mode, 60 s
+python3 record.py --mode short --out noise.xlsx   # noise floor
+```
+
+### one_channel.py
+
+```bash
+python3 one_channel.py 24          # channel 24 only
+python3 one_channel.py 1 --raw     # channel 1, filter off at start
+```
+
+## Use the driver in your code
+
+```python
+from pieeg24 import PiEEG24
+
+with PiEEG24(sample_rate=250) as dev:
+    print(dev.chip_ids)      # three IDs, 0x3E each
+    data = dev.read(250)     # numpy array, shape (250, 24), microvolts
+    print(data.mean(axis=0))
+    print(dev.bad_frames)    # frames with a bad status byte, per chip
+```
+
+Stream sample by sample:
+
+```python
+from pieeg24 import PiEEG24
+
+with PiEEG24() as dev:
+    for t, sample in dev.stream():   # timestamp, (24,) array in µV
+        print(t, sample[23])         # channel 24
+```
+
+Read in a background process (what `plot_live.py` uses), so your code never misses a sample:
+
+```python
+from pieeg24 import Acquisition
+import time
+
+acq = Acquisition(sample_rate=250, mode="normal").start()
+time.sleep(1)
+x = acq.get()            # all new samples, shape (n, 24)
+acq.set_mode("test")     # switch to the internal test signal
+acq.stop()
+```
+
+### Options of `PiEEG24(...)`
+
+| Argument | Default | Meaning |
+|---|---|---|
+| `sample_rate` | `250` | 250, 500, 1000 or 2000 SPS |
+| `mode` | `"normal"` | `"normal"`, `"short"` or `"test"`; change later with `set_mode()` |
+| `scale` | `"pieeg"` | `"pieeg"` gives the same µV numbers as other PiEEG boards; `"datasheet"` uses the ADS1299 datasheet formula |
+| `drdy` | `"first"` | `"first"` waits for chip 1 only (all chips share its clock); `"each"` waits for every chip's own DRDY |
+| `spi_hz` | auto | SPI clock; 4 MHz on Pi 4, 2 MHz on Pi 5 |
+| `mock` | `False` | Synthetic data, no hardware |
+
+Other methods: `read_registers(chip)` returns the register values of chip 0, 1 or 2; `set_channels([...])` writes all 24 channel settings.
+
+**Channel order:** column 0 is E1, column 23 is E24. Columns 0–7 come from chip 1 (U5), 8–15 from chip 2 (U6), 16–23 from chip 3 (U7).
+
+## Process the data
+
+The CSV and Excel files open in Python, MATLAB, Excel or LibreOffice. A filter-and-plot example is in [`Dataset/Graph_SDK`](https://github.com/pieeg-club/PiEEG-24/tree/main/Dataset) on GitHub. For EEG analysis in Python, [MNE-Python](https://mne.tools) works well with the montage in [Connection & Pinout](/hardware/devices/pieeg-24/connections).
+
+See real recordings in [Signals & Datasets](/hardware/devices/pieeg-24/examples).

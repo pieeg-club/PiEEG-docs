@@ -1,0 +1,61 @@
+---
+title: "Troubleshooting"
+description: "Fix common PiEEG-24 problems: chips not found, ID 0x00, DRDY timeouts, busy pins, noise and flat or drifting channels."
+---
+
+import { Callout } from 'nextra/components'
+
+# Troubleshooting
+
+Start with the self-test, without electrodes. It tells you which chip has a problem.
+
+```bash
+python3 selftest.py
+```
+
+## The board
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Power LED D1 is off | No 5 V from the Pi, or the shield is not fully pressed on | Check the power bank, turn off and re-seat the shield on all 40 pins |
+| `No such file /dev/spidev0.0` | SPI is off | `sudo raspi-config` → Interface Options → SPI → Yes, reboot |
+| `Device or resource busy`, or a GPIO error | PiEEG Server or another script holds the pins | `python3 reset_gpio.py`, then try again |
+| Chip 2 or 3 fails, or GPIO19 / GPIO21 is busy | An SPI1 or I²S audio overlay uses these pins | Remove `dtoverlay=spi1-...` and audio HAT overlays from `/boot/firmware/config.txt`, reboot |
+| All IDs read `0x00` or `0xFF` | Shield not seated, wrong orientation, or SPI off | Check that pin 1 of the shield is on pin 1 of the Pi; check SPI |
+| Chip 1 reads `0x3E`, chips 2 and 3 read `0x00` | Chips 2 and 3 get no clock from chip 1 | Use the PiEEG-24 SDK (it turns the clock output on first); don't use PiEEG-16 scripts |
+| `ChipTimeout: DRDY never went low` | A chip does not deliver data | Run `selftest.py`; check that nothing else uses that chip's CS or DRDY pin; restart the Pi |
+| `bad_frames` counts go up | SPI errors | Try `PiEEG24(spi_hz=1_000_000)`; close other heavy programs |
+
+## The signal
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Strong 50 Hz / 60 Hz on all channels | Mains interference | Run everything from the battery, unplug chargers, move away from monitors and power cables. Check the notch: `--notch 50` or `--notch 60`. |
+| One channel very large or drifting | Electrode not connected or poor contact | Check the electrode and its pin, clean the skin, add gel |
+| Channels with nothing connected drift far away | Normal for open inputs | Ignore unused channels, or set them to shorted mode |
+| Everything noisy, even with good contact | Ref or Bias not connected | Clip Ref (top pin of J2) and Bias (second pin) to the ears |
+| Big spikes when moving | Cable motion | Keep cables short and fixed; sit still |
+| Flat line on every channel | Plot scale or mode | Press `a` for auto-scale and `n` for normal mode in `plot_live.py` |
+
+## Check a single chip
+
+Each chip has its own group of channels: **chip 1 = E1–E8, chip 2 = E9–E16, chip 3 = E17–E24**. If only one group misbehaves, look at that chip's CS and DRDY pins in [Connection & Pinout](/hardware/devices/pieeg-24/connections). To read a chip's registers:
+
+```python
+from pieeg24 import PiEEG24
+with PiEEG24() as dev:
+    print(dev.chip_ids)
+    print({hex(k): hex(v) for k, v in dev.read_registers(1).items()})   # chip 2
+```
+
+## Try without hardware
+
+`--mock` runs any script with synthetic data. If the mock works and the hardware doesn't, the problem is on the Pi or the board; if the mock fails too, it's the Python setup.
+
+```bash
+python3 plot_live.py --mock
+```
+
+<Callout type="info">
+  Still stuck? Post the output of `selftest.py` and the `pieeg24_selftest.png` report on [Discord](https://discord.gg/5Ps24p47) or email [pieeg@pieeg.com](mailto:pieeg@pieeg.com).
+</Callout>

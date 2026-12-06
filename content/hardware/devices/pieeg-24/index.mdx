@@ -1,0 +1,108 @@
+---
+title: "PiEEG-24 Intro"
+description: "PiEEG-24 — an open-source 24-channel Raspberry Pi shield for measuring EEG, EMG and ECG, built on three TI ADS1299 chips."
+---
+
+import { Cards, Callout } from 'nextra/components'
+
+# PiEEG-24
+
+**24 channels of EEG on a Raspberry Pi.**
+
+PiEEG-24 is an open-source shield that plugs straight onto the Raspberry Pi 40-pin header and turns it into a 24-channel brain-computer interface. Three Texas Instruments **ADS1299** chips read up to 24 channels of biosignals (EEG, EMG and ECG) at 24-bit precision, and you record and process the data right on the Pi with the open-source Python SDK.
+
+<img src="/images/hardware/2026/13/pieeg24_board_photo.webp" alt="PiEEG-24 shield, top view" style={{width: "70%", minWidth: 240, display: "block", margin: "1.5rem auto"}} />
+
+<Callout type="warning">
+  PiEEG-24 is **not a medical device**. It is a tool for research, education and engineering. Run it **from a 5 V battery only**, never from the mains. Read [Safety](/hardware/devices/pieeg-24/safety) before the first recording.
+</Callout>
+
+## At a glance
+
+| | |
+|---|---|
+| **Channels** | 24 biosignal inputs, plus reference and bias |
+| **Converters** | 3 × TI ADS1299, 24-bit, 8 channels each, one shared clock |
+| **Sample rate** | 250 SPS (default); 500, 1000 or 2000 SPS in the SDK |
+| **Noise** | Below 1 µV on all 24 channels in the built-in self-test |
+| **Signals** | EEG, EMG, ECG |
+| **Host** | Raspberry Pi 3, 4 or 5 |
+| **Link to the Pi** | SPI0 on the 40-pin GPIO header, one chip-select and one DRDY line per chip |
+| **Electrodes** | Dry or wet Ag/AgCl, 2.54 mm headers J2, J3 and J4 |
+| **Software** | PiEEG-24 Python SDK: driver, self-test, live plot, recording |
+| **Power** | 5 V battery (power bank) only |
+
+## The board
+
+<Model3D src="/images/hardware/2026/13/pieeg24_3d.html" title="PiEEG-24 interactive 3D model" />
+
+Every connector, pin and LED is described in [Connection & Pinout](/hardware/devices/pieeg-24/connections).
+
+## How it works
+
+Three converters, one shield, one Raspberry Pi, all on battery power.
+
+```
+ Electrodes 1–8   ─► ADS1299 #1 (U5) ─┐  clock master
+ Electrodes 9–16  ─► ADS1299 #2 (U6) ─┼─SPI─► Raspberry Pi ─► PiEEG-24 SDK
+ Electrodes 17–24 ─► ADS1299 #3 (U7) ─┤        3, 4 or 5        │
+ Reference + bias (ear clips) ────────┘           ▲             ├ selftest.py
+                                                  │             ├ plot_live.py (live, CSV)
+                       5 V power bank ────────────┘             └ pieeg24.py (NumPy)
+```
+
+1. **Measure:** each ADS1299 digitises its 8 channels at the same moment. All three run on the clock of chip 1, so all 24 channels stay in step.
+2. **Transfer:** the Pi reads chip 1, chip 2 and chip 3 in turn over the same SPI bus, each with its own chip select.
+3. **Use:** the SDK joins the three groups into one 24-channel sample in microvolts, ready to plot, record or process in Python.
+
+![PiEEG-24 electrode connections: Ref, Bias and E1–E8 on J2, E9–E16 on J3, E17–E24 on J4](/images/hardware/2026/13/pieeg24_electrodes.webp)
+
+## PiEEG-24, PiEEG-16 or PiEEG-8?
+
+| | PiEEG-8 | PiEEG-16 | PiEEG-24 |
+|---|---|---|---|
+| **Channels** | 8 | 16 | 24 |
+| **ADS1299 chips** | 1 | 2 | 3 |
+| **Head coverage** | Key areas | Full 10-20 coverage | 10-20 plus midline and motor-cortex sites |
+| **Raspberry Pi** | 3, 4, 5 | 4, 5 | 3, 4, 5 |
+| **Software** | PiEEG Server, SDK, BrainFlow | PiEEG Server, SDK | PiEEG-24 SDK |
+| **Best for** | Getting started | Mapping activity across the head | Denser EEG, motor imagery, source localization |
+
+See [PiEEG-16](/hardware/devices/pieeg-16) and [PiEEG-8](/hardware/devices/pieeg-8).
+
+## What you can measure
+
+| Signal | What it shows | Typical first test |
+|---|---|---|
+| **EEG** | Brain rhythms across the whole head: delta, theta, alpha, beta, gamma | Close your eyes and watch alpha (8–13 Hz) rise at the back of the head (O1, Oz, O2) |
+| **EMG** | Muscle activity | Clench the jaw or a fist |
+| **ECG** | Heart activity | Electrodes on the chest or wrists |
+| **Eye blinks** | Large slow dips at the front of the head | Blink a few times and watch Fp1 and Fp2 |
+
+See real recordings in [Signals & Datasets](/hardware/devices/pieeg-24/examples).
+
+## Where it's used
+
+Brain mapping and source localization, motor-imagery BCIs, eye-blink and artifact studies, machine learning on multichannel EEG, EMG and ECG projects, and teaching neuroscience with real hardware. Read signals from the brain, process them on the Pi, and control a robotic arm, a computer, a drone or a toy car.
+
+## Get started
+
+<Cards>
+  <Cards.Card title="What's in the Box" href="/hardware/devices/pieeg-24/required-equipment" />
+  <Cards.Card title="How to Start" href="/hardware/devices/pieeg-24/setup" />
+  <Cards.Card title="Connection & Pinout" href="/hardware/devices/pieeg-24/connections" />
+  <Cards.Card title="Software" href="/hardware/devices/pieeg-24/software" />
+</Cards>
+
+## Related
+
+- [PiEEG-24 in the store](https://pieeg.com/store/pieeg-24): datasheet, 3D model, interactive guide
+- [PiEEG-16](/hardware/devices/pieeg-16): the 16-channel version of this shield
+- [Noise elimination](/hardware/signal-quality/noise-elimination): getting a clean signal
+- [GitHub: PiEEG-24](https://github.com/pieeg-club/PiEEG-24): Python SDK, self-test, live plot, datasets
+
+## Support
+
+- **Discord:** [discord.gg/5Ps24p47](https://discord.gg/5Ps24p47)
+- **GitHub:** [github.com/pieeg-club](https://github.com/pieeg-club)
+- **Email:** [pieeg@pieeg.com](mailto:pieeg@pieeg.com)

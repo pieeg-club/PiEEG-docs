@@ -1,0 +1,49 @@
+---
+title: "What's in the Box"
+description: "Contents of the PiEEG-24 package and the extra items you need to start recording."
+---
+
+import { Callout } from 'nextra/components'
+
+# What's in the Box
+
+## Included
+
+| Item | Details |
+|---|---|
+| **1 × PiEEG-24 shield** | 24-channel board with 3 × ADS1299, 40-pin Raspberry Pi socket and 2.54 mm electrode headers J2, J3 and J4 |
+
+![PiEEG-24 shield, 3D view](/images/hardware/2026/13/pieeg24_board_3d.webp)
+
+The Python SDK, examples and datasets are a free download from [GitHub](https://github.com/pieeg-club/PiEEG-24).
+
+## Not included
+
+| Item | Requirements | More |
+|---|---|---|
+| **Raspberry Pi** | Raspberry Pi 3, 4 or 5, with a microSD card (16 GB or more) and Raspberry Pi OS | [How to Start](/hardware/devices/pieeg-24/setup) |
+| **5 V power bank** | 5 V output, 3 A, capacity up to 10,000 mAh. Powers the Pi, the shield and the monitor. | [Power bank](/hardware/accessories/power-bank) |
+| **Electrodes** | 24 EEG electrodes (dry or wet Ag/AgCl) with 2.54 mm connectors, plus **2 ear-clip electrodes** for reference and bias | [Electrodes](/hardware/accessories/electrodes) |
+| **EEG cap** | Holds the electrodes in place on the scalp (10-20 / 10-10 system). A cap with 24 or more positions, or DIY. | [Cap](/hardware/accessories/cap) |
+| **Monitor** | Portable monitor powered from the power bank or the Pi, never from a wall socket | [Safety](/hardware/devices/pieeg-24/safety) |
+| **Keyboard and mouse** | Wired USB. Wireless devices add radio noise. | [Noise elimination](/hardware/signal-quality/noise-elimination) |
+| **Conductive gel** | Only for wet electrodes | [Electrodes](/hardware/accessories/electrodes) |
+
+<Callout type="info">
+  **Headless option:** you can skip the monitor, keyboard and mouse and work on the Pi from a laptop over Wi-Fi (SSH or remote desktop). The laptop must run **on battery** and must never be cabled to the Pi or the electrodes.
+</Callout>
+
+<Callout type="warning">
+  **Battery only.** Every device that is cabled to the PiEEG-24 (the Pi, the monitor, the keyboard) must run from the power bank. Never use a wall charger, a desk power supply or a USB port of a mains-powered computer.
+</Callout>
+
+## Checklist
+
+- [ ] PiEEG-24 shield
+- [ ] Raspberry Pi 3, 4 or 5 with Raspberry Pi OS on a microSD card
+- [ ] Charged 5 V / 3 A power bank and a short, thick USB cable
+- [ ] 24 electrodes and 2 ear clips
+- [ ] EEG cap (and gel if you use wet electrodes)
+- [ ] Battery-powered monitor, wired keyboard and mouse (or a battery-powered laptop for headless use)
+
+Next: [How to Start](/hardware/devices/pieeg-24/setup)

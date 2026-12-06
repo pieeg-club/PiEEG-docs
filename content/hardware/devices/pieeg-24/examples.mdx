@@ -1,0 +1,60 @@
+---
+title: "Signals & Datasets"
+description: "PiEEG-24 example signals and open datasets: self-test, noise floor in three environments, and eye blinks."
+---
+
+import { Callout } from 'nextra/components'
+
+# Signals & Datasets
+
+All recordings below were made with a PiEEG-24 and the Python SDK. The files are on [GitHub](https://github.com/pieeg-club/PiEEG-24/tree/main/Dataset).
+
+## Self-test
+
+`selftest.py` with no electrodes connected: the noise of all 24 channels with the inputs shorted inside the chips, and the ADS1299 internal 1 Hz test signal, which must look the same on every channel.
+
+![PiEEG-24 self-test](/images/hardware/2026/13/pieeg24_selftest.webp)
+
+Noise with shorted inputs: **0.47–0.85 µV rms** across the 24 channels.
+
+## Eye blinks
+
+One electrode connected to channel 24; the other 23 inputs left open. Filtered 0.1–15 Hz with a 50 Hz notch: **21 blinks in 9 groups** are clearly visible.
+
+![PiEEG-24 eye blinks on channel 24](/images/hardware/2026/13/pieeg24_blinks.webp)
+
+The script that made this plot is [`Dataset/Graph_SDK/eeg_ch24_filter.py`](https://github.com/pieeg-club/PiEEG-24/tree/main/Dataset).
+
+## Datasets
+
+Each file holds **15,000 samples** of all 24 channels at about **249 SPS** (about 60 s), in µV. The `data` sheet has one column per channel; the `summary` sheet has the mean, rms, min, max and peak-to-peak of each channel. No bad frames on any chip.
+
+| File | Setup | Noise (rms) |
+|---|---|---|
+| `1.Internal Short, for all ch - Around a lot of electromag noise.xlsx` | Inputs shorted, board next to strong electromagnetic noise sources | 0.49–2.81 µV |
+| `2.Internal Short, for all ch - 2 m away from electromag noise.xlsx` | Inputs shorted, 2 m from the noise sources | 0.48–0.54 µV |
+| `3.Internal Short, for all ch - without around electromag noise.xlsx` | Inputs shorted, quiet room | 0.49–0.53 µV |
+| `Dataset, Connected only 24 Ch, other 23 Ch in floating.xlsx` | One electrode on channel 24, the other 23 open: eye blinks | — |
+
+<Callout type="info">
+  In the blink file, the 23 open channels show large offsets and drift; that is normal for inputs with nothing connected. Use channel 24 only. Moving the board 2 m away from noise sources brings every channel back to about 0.5 µV, so keep chargers, monitors and routers away from the electrodes.
+</Callout>
+
+### Open a dataset in Python
+
+```python
+import pandas as pd
+
+df = pd.read_excel("Dataset, Connected only 24 Ch, other 23 Ch in floating.xlsx", sheet_name="data")
+ch24 = df["ch 24"].to_numpy()       # µV
+print(pd.read_excel("3.Internal Short, for all ch - without around electromag noise.xlsx", sheet_name="summary"))
+```
+
+## Record your own
+
+```bash
+python3 record_short.py --seconds 60   # noise floor, like files 1–3
+python3 record.py --seconds 60         # electrodes, normal mode
+```
+
+Share your recordings on [Discord](https://discord.gg/5Ps24p47).

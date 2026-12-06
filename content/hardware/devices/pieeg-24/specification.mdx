@@ -1,0 +1,113 @@
+---
+title: "Specification"
+description: "PiEEG-24 technical specification: three ADS1299 with a shared clock, SPI interface, GPIO pins, data frames, µV conversion and default register settings."
+---
+
+import { Callout } from 'nextra/components'
+
+# Specification
+
+Everything you need to know about the hardware, plus the low-level details for writing your own driver.
+
+<img src="/images/hardware/2026/13/pieeg24_board_top.webp" alt="PiEEG-24 shield, top view" style={{width: "80%", minWidth: 240, display: "block", margin: "1.5rem auto"}} />
+
+## Hardware
+
+| | |
+|---|---|
+| **Channels** | 24 single-ended biosignal inputs (3 groups of 8) |
+| **Extra inputs** | Reference (common to all channels) and bias drive, shared by all three chips |
+| **Analog front end** | 3 × Texas Instruments ADS1299, 8 channels each |
+| **Chip arrangement** | Three chips on one SPI bus, each with its own chip select and DRDY line (not daisy-chained). Chip 1 (U5) drives the clock of chips 2 and 3, so all 24 channels sample together. |
+| **Resolution** | 24-bit, delta-sigma |
+| **Sample rate** | 250 SPS default; 500, 1000, 2000 SPS in the SDK |
+| **Gain** | 1 as set by the SDK (ADS1299 supports 1, 2, 4, 6, 8, 12, 24) |
+| **Reference voltage** | 4.5 V internal |
+| **Noise, inputs shorted** | 0.47–0.85 µV rms per channel (self-test, SDK scale) |
+| **Signals** | EEG, EMG, ECG |
+| **Electrodes** | Dry or wet Ag/AgCl |
+| **Electrode connectors** | 2.54 mm pin headers: J2 (Ref, Bias, E1–E8), J3 (E9–E16), J4 (E17–E24) |
+| **Power supply on board** | Low-noise regulators: 2 × LT3042, LT3094 (negative rail), SP6661 |
+| **LEDs** | D1 power; D2, D3, D4 chip status |
+| **Host** | Raspberry Pi 3, 4 or 5 |
+| **Host connector** | 40-pin GPIO header |
+| **Interface** | SPI0, 3 chip selects, 3 DRDY lines |
+| **Power** | 5 V via the Raspberry Pi, from a battery (power bank) only |
+| **Isolation** | None. Battery operation is required. |
+
+## Mechanical
+
+![PiEEG-24 dimensions](/images/hardware/2026/13/pieeg24_dimensions.webp)
+
+| | |
+|---|---|
+| **Board size** | 65.1 × 56.2 mm |
+| **Mounting holes** | 4 × Ø2.7 mm (M2.5) on a 58 × 49 mm pattern, matching the Raspberry Pi |
+| **PCB** | 2 layers, blue solder mask |
+| **Mounting** | Directly on the Raspberry Pi 40-pin header |
+
+![PiEEG-24 back side](/images/hardware/2026/13/pieeg24_board_back.webp)
+
+## Software support
+
+| Software | Use |
+|---|---|
+| [PiEEG-24 Python SDK](https://github.com/pieeg-club/PiEEG-24/tree/main/SDK) | `pieeg24.py` driver, `selftest.py`, `plot_live.py`, `record.py` |
+| PiEEG Server | Not supported |
+
+## SPI and GPIO
+
+| Signal | Pin | GPIO |
+|---|---|---|
+| MOSI / MISO / SCLK | 19 / 21 / 23 | GPIO10 / GPIO9 / GPIO11 |
+| CS 1 (U5, E1–E8) | 24 | GPIO8, hardware CE0 |
+| CS 2 (U6, E9–E16) | 35 | GPIO19, driven by software |
+| CS 3 (U7, E17–E24) | 40 | GPIO21, driven by software |
+| DRDY 1 / 2 / 3 | 37 / 33 / 29 | GPIO26 / GPIO13 / GPIO5 |
+
+- **SPI mode 1** (CPOL 0, CPHA 1). Clock 4 MHz on Pi 4, 2 MHz on Pi 5.
+- The SDK opens chips 2 and 3 on `spidev0.1`; CE1 (GPIO7, pin 26) is not connected on the board, and the real chip select is set by hand.
+- The **START pin is tied to GND**; conversions start with the START command.
+
+## Clock and start-up
+
+U5 runs on its internal oscillator and **outputs its clock** (CONFIG1 bit CLK_EN). U6 and U7 take that clock. Until chip 1 outputs it, chips 2 and 3 read back ID `0x00` and never assert DRDY.
+
+Start-up order used by the SDK:
+
+1. Chip 1: WAKEUP, STOP, RESET, SDATAC, then write CONFIG1 with CLK_EN (`0xB6` at 250 SPS) at once.
+2. Wait for chips 2 and 3 to reset, then set up all three chips (registers below).
+3. RDATAC on chips 3, 2, 1, then START on chips 3, 2, 1. Chip 1 starts last, so when its DRDY falls the other two already have the same sample.
+
+## Default registers
+
+| Register | Address | Chip 1 | Chips 2, 3 |
+|---|---|---|---|
+| CONFIG1 | 0x01 | `0xB6` (250 SPS, clock out) | `0x96` (250 SPS) |
+| CONFIG2 | 0x02 | `0xD4` (test signal on) | `0xD4` |
+| CONFIG3 | 0x03 | `0xFF` (internal reference, bias on) | `0xFF` |
+| CH1SET–CH8SET | 0x05–0x0C | `0x00` normal · `0x01` shorted · `0x05` test signal | same |
+| GPIO | 0x14 | `0x80` | `0x80` |
+| MISC1 | 0x15 | `0x20` (SRB1: reference to all inputs) | `0x20` |
+| LOFF, BIAS_SENSP/N, LOFF_SENSP/N, LOFF_FLIP, CONFIG4 | 0x04, 0x0D–0x11, 0x17 | `0x00` | `0x00` |
+
+Data-rate bits in CONFIG1: 250 SPS `110`, 500 `101`, 1000 `100`, 2000 `011`.
+
+## Data frame
+
+Each chip returns **27 bytes** per sample: 3 status bytes (the first starts with `0xC`), then 8 channels × 3 bytes, MSB first, two's complement. The SDK reads chip 1, 2, 3 in turn and joins them into one 24-channel sample. Frames with a wrong status byte are counted in `bad_frames`.
+
+## Microvolt conversion
+
+```
+µV = code × 4,500,000 / (2^24 − 1)        SDK default (scale="pieeg"), same as other PiEEG boards
+µV = code × 4,500,000 / 2^23              ADS1299 datasheet, gain 1 (scale="datasheet")
+```
+
+<Callout type="info">
+  The default scale gives half the datasheet value, so numbers match PiEEG-8 and PiEEG-16 recordings. Use `scale="datasheet"` when you need absolute microvolts per the ADS1299 datasheet. The noise figures on this site use the default scale.
+</Callout>
+
+## Documents
+
+The product datasheet, mechanical drawing, PCB specification, pinout guide, quick start and software guide (PDF) are on the [PiEEG-24 store page](https://pieeg.com/store/pieeg-24).
