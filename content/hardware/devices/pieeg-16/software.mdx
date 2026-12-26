@@ -1,17 +1,20 @@
 ---
 title: "Software"
-description: "Software for PiEEG-16: PiEEG Server, Python SDK scripts for live graphs and saving data, a command-line CSV recorder, and data tools."
+description: "Software for PiEEG-16: PiEEG Server, the PiEEG app for Linux, Python SDK scripts for live graphs and saving data, a command-line CSV recorder, and data tools."
 ---
 
 import { Callout } from 'nextra/components'
 
 # Software
 
-PiEEG-16 works with two software stacks. Pick the one that fits what you want to do.
+PiEEG-16 works with three software options. Pick the one that fits what you want to do.
+
+<FeaturedSoftware board="pieeg-16" />
 
 | | Best for | Language | Effort |
 |---|---|---|---|
 | **[PiEEG Server](#pieeg-server-recommended)** | Live dashboard, recording, streaming to apps, LSL, VRChat, webhooks | Any (WebSocket JSON) | One command |
+| **[Linux app](#linux-app)** | Seeing and recording EEG in a window on the Raspberry Pi | None needed | One command |
 | **[Python SDK scripts](#python-sdk-scripts)** | Learning how two ADS1299 chips work together, custom register settings, raw data | Python | Edit and run a script |
 
 <Callout type="info">
@@ -67,6 +70,35 @@ asyncio.run(main())
 ```
 
 More: [Quick Start](/software/getting-started/quick-start) · [Configuration](/software/getting-started/configuration) · [WebSocket API](/software/api/websocket) · [LSL](/software/integrations/lsl) · [Recording](/software/features/recording)
+
+## Linux app
+
+See and record all 16 channels in one window on the Raspberry Pi, without a browser. It also works with PiEEG-8 and PiEEG-24.
+
+![Start screen of the PiEEG app with PiEEG-16 selected](/images/software/pieeg-16-start.webp)
+
+**Install.** Needs the 64-bit Raspberry Pi OS with desktop, Bookworm or newer. Paste this in a terminal. The Raspberry Pi restarts at the end.
+
+```bash
+cd ~ && wget -O pieeg_0.52.1_arm64.deb https://github.com/pieeg-club/PiEEG-24/releases/download/v0.52.1/pieeg_0.52.1_arm64.deb && {
+sudo systemctl disable --now pieeg-server 2>/dev/null
+sudo raspi-config nonint do_spi 0
+sudo apt update
+sudo apt install -y ./pieeg_0.52.1_arm64.deb && sudo reboot
+}
+```
+
+**Start**
+
+1. Open **PiEEG** from the menu.
+2. Choose **PiEEG-16**.
+3. Press **Start**.
+
+Press **Record** to save a CSV file. **File > Open recordings folder** shows your files. No board yet? Choose **Demo signal**.
+
+<Callout type="info">
+  Only one program can use the board at a time, so the install command turns PiEEG Server off. To go back to it, close the app and run `sudo systemctl enable --now pieeg-server`.
+</Callout>
 
 ## Python SDK scripts
 

@@ -1,16 +1,19 @@
 ---
 title: "Software"
-description: "Software for Octopus 16: PiEEG Cloud, the octoBridge classroom lab, the octoWatch Garmin app, the JavaScript SDK and the Python SDK for live view and recording."
+description: "Software for Octopus 16: the PiEEG app for Windows, PiEEG Cloud, the octoBridge classroom lab, the octoWatch Garmin app, the JavaScript SDK and the Python SDK for live view and recording."
 ---
 
 import { Callout } from 'nextra/components'
 
 # Software
 
-Octopus 16 streams over Bluetooth LE, so it works straight from a browser tab or your wrist. Pick the option that fits what you want to do.
+Octopus 16 streams over Bluetooth LE, so it works straight from a browser tab or your wrist. There is also an app for Windows. Pick the option that fits what you want to do.
+
+<FeaturedSoftware board="octopus-16" />
 
 | | Best for | Runs on | Install |
 |---|---|---|---|
+| **[Windows app](#windows-app)** | Seeing and recording EEG in a window, no browser | Windows 10 and 11 | Installer (.exe) |
 | **[PiEEG Cloud](#pieeg-cloud)** | Dashboards, spectra, experiences, Buddy AI | Chrome or Edge | None |
 | **[octoBridge](#octobridge)** | Classrooms, block programs, the OctoBio Kit | Chrome or Edge | None |
 | **[octoWatch](#garmin-smartwatch-app--octowatch)** | Live wrist EEG scope, relative band-power HUD & 10–20 fit guide | Garmin smartwatches | [Connect IQ Store](https://apps.garmin.com/apps/8e994535-c853-45ca-abe3-ccef61119c8b) |
@@ -18,6 +21,28 @@ Octopus 16 streams over Bluetooth LE, so it works straight from a browser tab or
 | **[Python SDK](#python-sdk)** | Live view with heatmap and FFT, recording to Excel | Windows, macOS, Linux | `pip install bleak` |
 
 All of them connect to a board flashed with the official firmware, which appears as **`Octopus-16-XXXX`**. First time? See [Firmware](/hardware/devices/Octopus_16/firmware).
+
+## Windows app
+
+See and record all 16 channels in one window. No browser and no Python needed.
+
+![Start screen of the PiEEG app with Octopus 16 selected](/images/software/octopus-16-start.webp)
+
+**Install**
+
+1. Download [PiEEG-Setup-0.52.3.exe](https://github.com/pieeg-club/Octopus_16/releases/download/v0.52.3/PiEEG-Setup-0.52.3.exe) (64-bit Windows 10 or 11).
+2. Run it. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. This appears because the installer is not code-signed.
+
+**Start**
+
+1. Power Octopus 16 from a **power bank**, and turn on Bluetooth on the computer.
+2. Open **PiEEG** and choose **Octopus 16**.
+3. Press **Search for boards** and pick yours.
+4. Press **Connect**.
+
+Press **Record** to save a CSV file. **File > Open recordings folder** shows your files. No board yet? Choose **Demo signal**.
+
+The round map shows the 16 pins of the sensor, not the whole head.
 
 ## Garmin Smartwatch App — octoWatch
 
