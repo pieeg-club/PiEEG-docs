@@ -265,3 +265,141 @@ code.nextra-code {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Start page: "Which device do you have?" (components/DeviceFinder.tsx) */
+.pieeg-start {
+  margin: 1.5rem 0 1.75rem;
+}
+
+.pieeg-start h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.pieeg-start div {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.pieeg-start a {
+  color: var(--pieeg-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pieeg-finder {
+  margin-bottom: 3rem;
+}
+
+.pieeg-finder .pieeg-finder-group {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.pieeg-finder ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pieeg-device {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--pieeg-border);
+  border-radius: 12px;
+  background: var(--pieeg-surface);
+  transition: border-color 0.15s ease;
+}
+
+.pieeg-device:hover,
+.pieeg-device:focus-within {
+  border-color: var(--pieeg-accent);
+}
+
+.pieeg-device-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  padding: 0.75rem;
+  background: #fff;
+}
+
+.pieeg-device-photo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.pieeg-device-name {
+  padding: 0.75rem 1rem 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* The whole card opens the device; the quick links stay on top of it. */
+.pieeg-device-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.pieeg-device-info {
+  padding: 0.1rem 1rem 0.6rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.pieeg-device-links {
+  position: relative;
+  display: flex;
+  margin-top: auto;
+  border-top: 1px solid var(--pieeg-border);
+}
+
+.pieeg-device-links a {
+  flex: 1;
+  padding: 0.6rem 0.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--pieeg-accent);
+}
+
+.pieeg-device-links a:hover {
+  background: var(--pieeg-accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .pieeg-finder ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .pieeg-device-photo {
+    height: 110px;
+  }
+
+  .pieeg-device-name,
+  .pieeg-device-info {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .pieeg-device-links a {
+    font-size: 0.8rem;
+  }
+}
