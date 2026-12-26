@@ -1,6 +1,6 @@
 ---
 title: "Software"
-description: "Software for IronBCI-32: PiEEG Server, BrainFlow (IRONBCI_32_BOARD), PiEEG Cloud over Web Serial, and the Python example scripts."
+description: "Software for IronBCI-32: the PiEEG app for Windows, PiEEG Server, BrainFlow (IRONBCI_32_BOARD), PiEEG Cloud over Web Serial, and the Python example scripts."
 ---
 
 import { Callout } from 'nextra/components'
@@ -9,8 +9,11 @@ import { Callout } from 'nextra/components'
 
 IronBCI-32 appears on your computer as a USB serial port. Pick the option that fits what you want to do.
 
+<FeaturedSoftware board="ironbci-32" />
+
 | | Best for | Runs on | Install |
 |---|---|---|---|
+| **[Windows app](#windows-app)** | Seeing and recording EEG in a window, no coding | Windows 10 and 11 | Installer (.exe) |
 | **[PiEEG Server](#pieeg-server)** | Dashboard, recording, LSL, OSC, WebSocket stream to any language | Windows, macOS, Linux | `pip` |
 | **[BrainFlow](#brainflow)** | Research pipelines in Python, C++, Java, C#, R, Julia… | Windows, macOS, Linux, Raspberry Pi | `pip install brainflow` |
 | **[PiEEG Cloud](#pieeg-cloud-browser)** | Fastest start, dashboards and experiences | Chrome or Edge | None |
@@ -25,6 +28,28 @@ IronBCI-32 appears on your computer as a USB serial port. Pick the option that f
 | **macOS** | `ls /dev/tty.usbmodem*` | `/dev/tty.usbmodem…` |
 
 The board streams as soon as it is powered, so the port is ready straight away.
+
+## Windows app
+
+See and record all 32 channels in one window. No browser and no Python needed.
+
+![Start screen of the PiEEG app with IronBCI-32 selected](/images/software/ironbci-32-start.webp)
+
+**Install**
+
+1. Download [PiEEG-Setup-0.52.1.exe](https://github.com/pieeg-club/ironbci-32/releases/download/v0.52.1/PiEEG-Setup-0.52.1.exe) (64-bit Windows 10 or 11).
+2. Run it. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. This appears because the installer is not code-signed.
+
+**Start**
+
+1. Plug in the board and open **PiEEG**. Run the laptop on its battery, unplugged from the wall.
+2. Choose **IronBCI-32**.
+3. Pick the USB port, for example COM3.
+4. Press **Connect**.
+
+Press **Record** to save a CSV file. **File > Open recordings folder** shows your files. No board yet? Choose **Demo signal**.
+
+Press **F** to see all 32 channels at once. This closes the spectrum and head map. Press **F** again to bring them back.
 
 ## PiEEG Server
 

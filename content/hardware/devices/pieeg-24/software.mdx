@@ -1,19 +1,67 @@
 ---
 title: "Software"
-description: "PiEEG-24 Python SDK: driver, self-test, live plot, recording to CSV and Excel, and using the data in your own code."
+description: "Software for PiEEG-24: the PiEEG app for Linux, PiEEG Server, and the Python SDK with driver, self-test, live plot, recording to CSV and Excel, and using the data in your own code."
 ---
 
 import { Callout } from 'nextra/components'
 
 # Software
 
-PiEEG-24 comes with an open-source **Python SDK** on [GitHub](https://github.com/pieeg-club/PiEEG-24/tree/main/SDK). It reads all three ADS1299 chips and gives you 24 channels in microvolts, ready for NumPy, SciPy, MNE or your own machine-learning code.
+PiEEG-24 works with three software options. Pick the one that fits what you want to do.
+
+<FeaturedSoftware board="pieeg-24" />
+
+| | Best for | Language | Effort |
+|---|---|---|---|
+| **[Linux app](#linux-app)** | Seeing and recording EEG in a window on the Raspberry Pi | None needed | One command |
+| **[PiEEG Server](#pieeg-server)** | Live dashboard on another device, data for other programs | Any (WebSocket JSON) | Comes with the Linux app |
+| **[Python SDK](#python-sdk)** | Self-test, live plot, recording scripts, your own code | Python | Clone the repo |
+
+Only one program can use the board at a time. Close one before you start another.
+
+## Linux app
+
+See and record all 24 channels in one window on the Raspberry Pi, without a browser. It also works with PiEEG-8 and PiEEG-16.
+
+![Start screen of the PiEEG app with PiEEG-24 selected](/images/software/pieeg-24-start.webp)
+
+**Install.** Needs the 64-bit Raspberry Pi OS with desktop, Bookworm or newer. Paste this in a terminal. The Raspberry Pi restarts at the end.
+
+```bash
+cd ~ && wget -O pieeg_0.52.1_arm64.deb https://github.com/pieeg-club/PiEEG-24/releases/download/v0.52.1/pieeg_0.52.1_arm64.deb && {
+sudo systemctl disable --now pieeg-server 2>/dev/null
+sudo raspi-config nonint do_spi 0
+sudo apt update
+sudo apt install -y ./pieeg_0.52.1_arm64.deb && sudo reboot
+}
+```
+
+**Start**
+
+1. Open **PiEEG** from the menu.
+2. Choose **PiEEG-24**.
+3. Press **Start**.
+
+Press **Record** to save a CSV file. **File > Open recordings folder** shows your files. No board yet? Choose **Demo signal**.
+
+## PiEEG Server
+
+PiEEG Server is part of the same package. It shows the live channels in a browser on any device in your network.
+
+1. In the app, choose **PiEEG-24**, tick **Share on my network** and press **Start**.
+2. On a phone, tablet or computer in the same network, open `http://raspberrypi.local:1617`.
+
+Your own programs can read the live data from `ws://raspberrypi.local:1616`, as JSON frames with 24 channels in µV. While sharing is on, anyone on the same network can watch and control the session, so use it only on a network you trust.
 
 <Callout type="info">
-  **PiEEG Server does not support the PiEEG-24** (it covers PiEEG-8, PiEEG-16, JNEEG and IronBCI). Use the SDK below, and stop PiEEG Server if it is installed: `python3 reset_gpio.py`.
+  The separately installed PiEEG Server 0.53.0 (`pip install pieeg-server`) checks a PiEEG-24 but does not stream from it yet. Use the package above for live data.
 </Callout>
 
-## Install
+## Python SDK
+
+The open-source SDK on [GitHub](https://github.com/pieeg-club/PiEEG-24/tree/main/SDK) reads all three ADS1299 chips and gives you 24 channels in microvolts, ready for NumPy, SciPy, MNE or your own machine-learning code. Close the Linux app before you run it. If PiEEG Server is running, `python3 reset_gpio.py` stops it.
+
+## Install the SDK
 
 ```bash
 sudo apt install -y git python3-spidev python3-numpy python3-scipy python3-matplotlib python3-openpyxl
