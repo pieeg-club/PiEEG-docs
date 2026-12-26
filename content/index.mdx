@@ -5,26 +5,30 @@ description: Documentation for PiEEG hardware, PiEEG Server software, integratio
 
 import { Cards, Callout, Steps } from 'nextra/components'
 
+<div className="pieeg-hero">
+  <p className="pieeg-hero-kicker">PiEEG Documentation</p>
+  <h1>Open hardware and software for brain and body signals</h1>
+  <div className="pieeg-hero-lead">PiEEG is an open biosignal platform for building brain-computer interfaces. Our boards record <strong>EEG</strong> (brain), <strong>EMG</strong> (muscles), <strong>ECG</strong> (heart) and <strong>EOG</strong> (eyes) on a Raspberry Pi, a computer, a microcontroller or over Bluetooth. <strong>PiEEG Server</strong> then streams the signals live to your browser, Python, VR or AI tools.</div>
+  <div className="pieeg-pillars">
+    <a href="/hardware"><strong>Hardware</strong><span>1 to 48 channels, wearable or stationary, dry or wet electrodes</span></a>
+    <a href="/software"><strong>Software</strong><span>PiEEG Server: record, stream over WebSocket, LSL and OSC, live dashboard</span></a>
+    <a href="/cloud"><strong>Cloud and AI</strong><span>Stream in the browser, analyse with ready-made models and Buddy AI</span></a>
+    <a href="/about"><strong>Community</strong><span>Open source, competitions, hackathons and shared datasets</span></a>
+  </div>
+  <p className="pieeg-hero-note">For research and education, not a medical device.</p>
+</div>
+
 <div className="pieeg-start">
-  <h1>Which device do you have?</h1>
+  <h2>Which device do you have?</h2>
   <div>
-    Click your device. You get the first steps, the wiring and the software for it. No device yet? See the <a href="https://www.pieeg.com/store">PiEEG store</a>.
+    Click your device. You get the first steps with a setup video, the wiring and the software for it. No device yet? See the <a href="https://www.pieeg.com/store">PiEEG store</a>.
   </div>
 </div>
 
 <DeviceFinder />
 
-## What Is PiEEG?
-
-PiEEG is an open biosignal data platform for building brain-computer interfaces. It brings together hardware, software, AI models, and a global community of researchers, engineers, and makers.
-
-- **Hardware**: Brain-computer interfaces from 1 to 48 channels, in wearable and stationary form factors, with support for both dry and wet electrodes. Devices run on a Raspberry Pi, Jetson Nano, or standalone USB host and record EEG, EMG, ECG, and EOG.  
-- **Software**: **PiEEG Server** acquires, streams, records, and exposes real-time biosignal data over WebSocket, LSL, OSC, and webhooks, with a built-in browser dashboard out of the box.
-- **AI models**: Ready-to-use models and tools for signal processing, classification, and real-time BCI applications.
-- **Community**: Competitions and hackathons where people share projects, datasets, and ideas to push neurotechnology forward.
-
 <Callout type="info">
-  New to PiEEG? Follow the [Quick Start](/software/getting-started/quick-start) to get streaming in minutes. Setting up hardware for the first time? Start with [Hardware](/hardware) and pick your device.
+  New to PiEEG? Follow the [Quick Start](/software/getting-started/quick-start) to get streaming in minutes. Setting up hardware for the first time? Pick your device above.
 </Callout>
 
 ## Explore the Docs

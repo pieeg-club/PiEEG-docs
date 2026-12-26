@@ -271,9 +271,11 @@ code.nextra-code {
   margin: 1.5rem 0 1.75rem;
 }
 
-.pieeg-start h1 {
+.pieeg-start h2 {
   margin: 0 0 0.6rem;
-  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  padding: 0;
+  border: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -303,8 +305,8 @@ code.nextra-code {
 
 .pieeg-finder ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+  gap: 0.85rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -331,8 +333,8 @@ code.nextra-code {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 150px;
-  padding: 0.75rem;
+  height: 104px;
+  padding: 0.6rem;
   background: #fff;
 }
 
@@ -390,7 +392,7 @@ code.nextra-code {
   }
 
   .pieeg-device-photo {
-    height: 110px;
+    height: 84px;
   }
 
   .pieeg-device-name,
@@ -402,4 +404,136 @@ code.nextra-code {
   .pieeg-device-links a {
     font-size: 0.8rem;
   }
+}
+
+/* Start page: what PiEEG is (content/index.mdx) */
+.pieeg-hero {
+  margin: 1.5rem 0 2.5rem;
+}
+
+.pieeg-hero .pieeg-hero-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pieeg-accent);
+}
+
+.pieeg-hero h1 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.pieeg-hero .pieeg-hero-lead {
+  margin: 0 0 1.4rem;
+  max-width: 46rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.pieeg-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(165px, 100%), 1fr));
+  gap: 0.75rem;
+}
+
+.pieeg-pillars a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--pieeg-border);
+  border-radius: 12px;
+  background: var(--pieeg-surface);
+  transition: border-color 0.15s ease;
+}
+
+.pieeg-pillars a:hover {
+  border-color: var(--pieeg-accent);
+}
+
+.pieeg-pillars strong {
+  font-size: 1rem;
+}
+
+.pieeg-pillars span {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+
+.pieeg-hero .pieeg-hero-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* Setup video on "How to Start" pages (components/SetupVideo.tsx) */
+.pieeg-video {
+  margin: 1.25rem 0 1.75rem;
+}
+
+.pieeg-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--pieeg-border);
+  border-radius: 14px;
+  background: #000;
+}
+
+.pieeg-video-frame iframe,
+.pieeg-video-frame button,
+.pieeg-video-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.pieeg-video-frame button {
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+}
+
+.pieeg-video-frame img {
+  object-fit: cover;
+}
+
+.pieeg-video-play {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.pieeg-video-frame button:hover .pieeg-video-play {
+  background: var(--pieeg-accent);
+  color: #fff;
+}
+
+.pieeg-video figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+.pieeg-video figcaption a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
