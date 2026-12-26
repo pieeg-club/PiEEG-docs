@@ -5,67 +5,14 @@ description: Documentation for PiEEG hardware, PiEEG Server software, integratio
 
 import { Cards, Callout, Steps } from 'nextra/components'
 
-<div style={{
-  textAlign: 'center',
-  padding: '3.5rem 0 2.5rem',
-  marginBottom: '2.5rem',
-  borderBottom: '1px solid rgba(128,128,128,0.15)'
-}}>
-  <div style={{
-    display: 'inline-block',
-    fontSize: '0.75rem',
-    fontWeight: 700,
-    letterSpacing: '0.12em',
-    textTransform: 'uppercase',
-    color: 'hsl(200, 80%, 50%)',
-    marginBottom: '1rem'
-  }}>Open-Source Brain-Computer Interface</div>
-
-  <h1 style={{
-    fontSize: 'clamp(2rem, 5vw, 2.8rem)',
-    fontWeight: 800,
-    letterSpacing: '-0.03em',
-    lineHeight: 1.1,
-    margin: '0 0 1.1rem'
-  }}>PiEEG Documentation</h1>
-
-  <div style={{
-    fontSize: '1.1rem',
-    opacity: 0.65,
-    maxWidth: '560px',
-    margin: '0 auto 2rem',
-    lineHeight: 1.7
-  }}>
-    From electrode wiring to live WebSocket streams — complete coverage of
-    PiEEG hardware, PiEEG Server software, and all integrations.
-  </div>
-
-  <div style={{ display: 'flex', gap: '0.875rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-    <a
-      href="/software/getting-started/quick-start"
-      style={{
-        padding: '0.65rem 1.5rem',
-        background: 'hsl(200, 80%, 48%)',
-        color: '#fff',
-        borderRadius: '7px',
-        fontWeight: 600,
-        textDecoration: 'none',
-        fontSize: '0.95rem'
-      }}
-    >Quick Start</a>
-    <a
-      href="/hardware"
-      style={{
-        padding: '0.65rem 1.5rem',
-        border: '1px solid rgba(128,128,128,0.3)',
-        borderRadius: '7px',
-        fontWeight: 600,
-        textDecoration: 'none',
-        fontSize: '0.95rem'
-      }}
-    >Browse Hardware</a>
+<div className="pieeg-start">
+  <h1>Which device do you have?</h1>
+  <div>
+    Click your device. You get the first steps, the wiring and the software for it. No device yet? See the <a href="https://www.pieeg.com/store">PiEEG store</a>.
   </div>
 </div>
+
+<DeviceFinder />
 
 ## What Is PiEEG?
 

@@ -1,4 +1,5 @@
 import { useMDXComponents as getThemeComponents } from 'nextra-theme-docs'
+import { DeviceFinder } from './components/DeviceFinder'
 import { Model3D } from './components/Model3D'
 import { FeaturedSoftware } from './components/FeaturedSoftware'
 
@@ -9,6 +10,7 @@ export function useMDXComponents(components?: Record<string, React.ComponentType
     ...themeComponents,
     Model3D,
     FeaturedSoftware,
+    DeviceFinder,
     ...components,
   }
 }
